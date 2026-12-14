@@ -1,0 +1,219 @@
+{
+  "brand": {
+    "name": "DAR Real Estate",
+    "short": "DAR",
+    "tagline": "Your premier destination for luxury real estate in the UAE"
+  },
+  "nav": {
+    "home": "Home",
+    "buy": "Buy",
+    "rent": "Rent",
+    "properties": "All Properties",
+    "favorites": "Favorites",
+    "admin": "Admin CRM",
+    "listProperty": "List Your Property",
+    "languageSwitch": "عربي"
+  },
+  "hero": {
+    "eyebrow": "Dubai • Abu Dhabi • Sharjah",
+    "title": "Discover Finest Properties in the Heart of the UAE",
+    "subtitle": "A curated collection of luxury villas, penthouses, and residences with iconic views and strong investment yields.",
+    "tabs": {
+      "sale": "Buy",
+      "rent": "Rent"
+    },
+    "cityLabel": "City",
+    "allCities": "All Cities",
+    "typeLabel": "Property Type",
+    "allTypes": "All Types",
+    "maxPriceLabel": "Max Price",
+    "anyPrice": "Any Price",
+    "searchBtn": "Search Now"
+  },
+  "cities": {
+    "Dubai": "Dubai",
+    "Abu Dhabi": "Abu Dhabi",
+    "Sharjah": "Sharjah"
+  },
+  "types": {
+    "apartment": "Apartment",
+    "villa": "Villa",
+    "townhouse": "Townhouse",
+    "penthouse": "Penthouse",
+    "office": "Office"
+  },
+  "purpose": {
+    "sale": "For Sale",
+    "rent": "For Rent"
+  },
+  "completion": {
+    "ready": "Ready to Move",
+    "off-plan": "Off-Plan"
+  },
+  "home": {
+    "featuredEyebrow": "Featured Listings",
+    "featuredTitle": "Handpicked Luxury Opportunities",
+    "featuredSubtitle": "Properties selected for their prime locations, architectural quality, and long-term value.",
+    "viewAll": "View All Properties",
+    "areasEyebrow": "Explore by Area",
+    "areasTitle": "Top Residential Destinations in the UAE",
+    "stats": {
+      "properties": "Active Listings",
+      "experience": "Years of Experience",
+      "clients": "Happy Clients",
+      "volume": "Billion AED Sold"
+    },
+    "whyEyebrow": "Why DAR Real Estate",
+    "whyTitle": "Your Trusted Real Estate Partner",
+    "whyItems": [
+      {
+        "title": "Dedicated Advisory",
+        "desc": "Certified advisors helping you find the right home or high-yield investment."
+      },
+      {
+        "title": "Full Transparency",
+        "desc": "Verified listings with accurate pricing, floor areas, and payment plans."
+      },
+      {
+        "title": "End-to-End Management",
+        "desc": "From DLD registration to handover and property management, we handle it all."
+      }
+    ],
+    "testimonialsEyebrow": "Client Stories",
+    "testimonialsTitle": "Trust Built With Every Transaction",
+    "mortgageBannerTitle": "Calculate Your Mortgage Easily",
+    "mortgageBannerDesc": "Use our built-in mortgage calculator on any property page to estimate monthly payments and financing terms.",
+    "mortgageBannerBtn": "Browse Properties",
+    "ctaTitle": "Looking for Something Specific?",
+    "ctaDesc": "Message our advisors directly on WhatsApp and receive tailored options within minutes.",
+    "ctaBtn": "Chat on WhatsApp"
+  },
+  "properties": {
+    "title": "Browse Properties",
+    "subtitle": "Use the filters or interactive map to find your ideal property",
+    "resultsCount": "Properties Found",
+    "sort": {
+      "label": "Sort by",
+      "newest": "Newest",
+      "priceAsc": "Price: Low to High",
+      "priceDesc": "Price: High to Low"
+    },
+    "filters": {
+      "purpose": "Purpose",
+      "allPurposes": "All",
+      "city": "City",
+      "type": "Type",
+      "beds": "Bedrooms",
+      "anyBeds": "Any",
+      "minPrice": "Min Price",
+      "maxPrice": "Max Price",
+      "reset": "Reset"
+    },
+    "view": {
+      "grid": "Grid",
+      "map": "Map"
+    },
+    "emptyTitle": "No properties match your search",
+    "emptyDesc": "Try adjusting your filters or resetting the search to see more available listings.",
+    "perYear": "/ year",
+    "beds": "Beds",
+    "baths": "Baths",
+    "sqft": "sq ft",
+    "studio": "Studio"
+  },
+  "details": {
+    "overview": "Overview",
+    "description": "Property Description",
+    "amenities": "Amenities & Features",
+    "location": "Location on Map",
+    "mortgage": {
+      "title": "Mortgage Calculator",
+      "subtitle": "Estimate your monthly payment",
+      "price": "Property Price",
+      "downPayment": "Down Payment (%)",
+      "interestRate": "Annual Interest Rate (%)",
+      "years": "Loan Term (Years)",
+      "monthlyPayment": "Estimated Monthly Payment",
+      "loanAmount": "Loan Amount"
+    },
+    "agent": {
+      "title": "Property Advisor",
+      "whatsapp": "WhatsApp",
+      "call": "Call",
+      "whatsappPrefill": "Hello, I am interested in this property:"
+    },
+    "inquiry": {
+      "title": "Schedule a Viewing",
+      "name": "Full Name",
+      "phone": "Phone / WhatsApp",
+      "email": "Email Address",
+      "viewingDate": "Preferred Viewing Date",
+      "message": "Message",
+      "defaultMessage": "I would like more details and to schedule a viewing.",
+      "submit": "Send Inquiry",
+      "submitting": "Sending...",
+      "successTitle": "Inquiry Received!",
+      "successDesc": "Our property advisor will contact you shortly to confirm your viewing.",
+      "error": "Something went wrong. Please try again."
+    },
+    "similarTitle": "Similar Properties",
+    "backToListings": "Back to Properties"
+  },
+  "amenitiesList": {
+    "pool": "Private / Shared Pool",
+    "gym": "Equipped Fitness Center",
+    "parking": "Covered Parking",
+    "security": "24/7 Security",
+    "balcony": "Spacious Balcony",
+    "maid": "Maid's Room",
+    "seaView": "Sea View",
+    "smartHome": "Smart Home System",
+    "garden": "Private Garden",
+    "concierge": "Concierge Service"
+  },
+  "favorites": {
+    "title": "Saved Properties",
+    "subtitle": "Properties you bookmarked to compare and revisit later",
+    "emptyTitle": "Your favorites list is empty",
+    "emptyDesc": "Click the heart icon on any property to save it here.",
+    "browseBtn": "Explore Properties"
+  },
+  "admin": {
+    "loginTitle": "Admin CRM Login",
+    "loginSubtitle": "Enter the password to access viewing requests and leads",
+    "passwordLabel": "Password",
+    "loginBtn": "Sign In",
+    "demoHint": "Demo credentials:",
+    "invalidPassword": "Invalid password",
+    "dashboardTitle": "Lead Management (CRM)",
+    "logout": "Sign Out",
+    "kpis": {
+      "total": "Total Leads",
+      "new": "New Leads",
+      "viewing": "Viewings Scheduled",
+      "closed": "Closed Deals"
+    },
+    "status": {
+      "all": "All",
+      "new": "New",
+      "contacted": "Contacted",
+      "viewing": "Viewing",
+      "closed": "Closed"
+    },
+    "table": {
+      "client": "Client",
+      "property": "Property",
+      "contact": "Contact",
+      "viewingDate": "Viewing Date",
+      "status": "Status",
+      "createdAt": "Submitted"
+    }
+  },
+  "footer": {
+    "about": "DAR Real Estate is a premier property platform offering luxury residential and investment opportunities across the UAE.",
+    "quickLinks": "Quick Links",
+    "contact": "Contact Us",
+    "address": "Boulevard Plaza Tower, Downtown Dubai, UAE",
+    "rights": "All rights reserved © DAR Real Estate"
+  }
+}
