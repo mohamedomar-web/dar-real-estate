@@ -67,8 +67,29 @@ export default async function HomePage({
   const dict = await getDictionary(validLocale);
   const featured = getFeaturedProperties(6);
 
+  const orgSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'RealEstateAgent',
+    name: dict.brand.name,
+    url: `${siteConfig.siteUrl}/${validLocale}`,
+    logo: `${siteConfig.siteUrl}/icon.svg`,
+    telephone: siteConfig.phoneDisplay,
+    email: siteConfig.email,
+    areaServed: ['United Arab Emirates', 'Saudi Arabia'],
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Boulevard Plaza Tower, Downtown Dubai',
+      addressLocality: 'Dubai',
+      addressCountry: 'AE',
+    },
+  };
+
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
+      />
       {/* Hero Section */}
       <section className="relative flex min-h-[480px] items-center justify-center overflow-hidden bg-[#0F1B2D] py-12 sm:min-h-[520px] sm:py-16">
         <Image

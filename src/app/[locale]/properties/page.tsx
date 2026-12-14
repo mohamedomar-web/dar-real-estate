@@ -1,8 +1,31 @@
+import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import { isValidLocale, type Locale } from '@/i18n/config';
 import { getDictionary } from '@/i18n/getDictionary';
 import { PropertiesExplorer } from '@/components/PropertiesExplorer';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const validLocale: Locale = isValidLocale(locale) ? locale : 'ar';
+  const dict = await getDictionary(validLocale);
+
+  return {
+    title: dict.properties.title,
+    description: dict.properties.subtitle,
+    alternates: {
+      canonical: `/${validLocale}/properties`,
+      languages: {
+        ar: '/ar/properties',
+        en: '/en/properties',
+      },
+    },
+  };
+}
 
 export default async function PropertiesPage({
   params,

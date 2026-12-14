@@ -47,7 +47,21 @@ export async function generateMetadata({
   return {
     title: property.title[validLocale],
     description: property.description[validLocale],
+    alternates: {
+      canonical: `/${validLocale}/properties/${slug}`,
+      languages: {
+        ar: `/ar/properties/${slug}`,
+        en: `/en/properties/${slug}`,
+      },
+    },
     openGraph: {
+      type: 'article',
+      title: property.title[validLocale],
+      description: property.description[validLocale],
+      images: [property.images[0]],
+    },
+    twitter: {
+      card: 'summary_large_image',
       title: property.title[validLocale],
       description: property.description[validLocale],
       images: [property.images[0]],
@@ -76,9 +90,76 @@ export default async function PropertyDetailsPage({
     `${dict.details.agent.whatsappPrefill} ${property.title[validLocale]}`
   );
   const whatsappUrl = `https://wa.me/${agent.whatsapp}?text=${whatsappText}`;
+  const baseUrl =
+    process.env.NEXT_PUBLIC_SITE_URL || 'https://dar-real-estate-two.vercel.app';
+
+  const listingSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'RealEstateListing',
+    name: property.title[validLocale],
+    description: property.description[validLocale],
+    url: `${baseUrl}/${validLocale}/properties/${property.slug}`,
+    image: property.images.map((img) => `${baseUrl}${img}`),
+    offers: {
+      '@type': 'Offer',
+      price: property.price,
+      priceCurrency: 'AED',
+      availability: 'https://schema.org/InStock',
+    },
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: property.area[validLocale],
+      addressRegion: property.city,
+      addressCountry: property.country,
+    },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: property.lat,
+      longitude: property.lng,
+    },
+    numberOfBedrooms: property.beds,
+    floorSize: {
+      '@type': 'QuantitativeValue',
+      value: property.sizeSqft,
+      unitCode: 'FTK',
+    },
+  };
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: dict.nav.home,
+        item: `${baseUrl}/${validLocale}`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: dict.nav.properties,
+        item: `${baseUrl}/${validLocale}/properties`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: property.title[validLocale],
+        item: `${baseUrl}/${validLocale}/properties/${property.slug}`,
+      },
+    ],
+  };
 
   return (
     <div className="pb-24 md:pb-12">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(listingSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         {/* Back Link & Brochure */}
         <div className="flex items-center justify-between gap-4 print:hidden">

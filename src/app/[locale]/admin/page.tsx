@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import { isValidLocale, type Locale } from '@/i18n/config';
@@ -6,6 +7,11 @@ import { getSession } from '@/lib/auth';
 import { getLeadsForRole } from '@/lib/leadStore';
 import { AdminLogin } from '@/components/AdminLogin';
 import { AdminDashboard } from '@/components/AdminDashboard';
+
+export const metadata: Metadata = {
+  title: 'Admin CRM',
+  robots: { index: false, follow: false },
+};
 
 async function AdminGate({ dict, locale }: { dict: Dictionary; locale: Locale }) {
   const session = await getSession();

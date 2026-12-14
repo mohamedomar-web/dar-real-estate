@@ -40,12 +40,40 @@ export async function generateMetadata({
   const dict = await getDictionary(validLocale);
 
   return {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
+    metadataBase: new URL(
+      process.env.NEXT_PUBLIC_SITE_URL || 'https://dar-real-estate-two.vercel.app'
+    ),
     title: {
       default: `${dict.brand.name} | ${dict.brand.tagline}`,
       template: `%s | ${dict.brand.name}`,
     },
     description: dict.hero.subtitle,
+    alternates: {
+      canonical: `/${validLocale}`,
+      languages: {
+        ar: '/ar',
+        en: '/en',
+        'x-default': '/ar',
+      },
+    },
+    openGraph: {
+      type: 'website',
+      locale: validLocale === 'ar' ? 'ar_AE' : 'en_AE',
+      siteName: dict.brand.name,
+      title: `${dict.brand.name} | ${dict.brand.tagline}`,
+      description: dict.hero.subtitle,
+      images: ['/images/hero-dubai-skyline.webp'],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${dict.brand.name} | ${dict.brand.tagline}`,
+      description: dict.hero.subtitle,
+      images: ['/images/hero-dubai-skyline.webp'],
+    },
+    robots: {
+      index: true,
+      follow: true,
+    },
   };
 }
 

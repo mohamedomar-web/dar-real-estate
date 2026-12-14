@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { Building2, Calendar, TrendingUp, Check, MessageCircle, MapPin } from 'lucide-react';
@@ -6,6 +7,28 @@ import { getDictionary } from '@/i18n/getDictionary';
 import { offPlanProjects } from '@/data/offplan';
 import { siteConfig } from '@/config/site';
 import { PriceDisplay } from '@/components/PriceDisplay';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const validLocale: Locale = isValidLocale(locale) ? locale : 'ar';
+  const dict = await getDictionary(validLocale);
+
+  return {
+    title: dict.offPlan.title,
+    description: dict.offPlan.subtitle,
+    alternates: {
+      canonical: `/${validLocale}/off-plan`,
+      languages: {
+        ar: '/ar/off-plan',
+        en: '/en/off-plan',
+      },
+    },
+  };
+}
 
 export default async function OffPlanPage({
   params,
