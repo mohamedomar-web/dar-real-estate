@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { BedDouble, Bath, Maximize2, Heart, MapPin, ShieldCheck, GitCompareArrows } from 'lucide-react';
+import { BedDouble, Bath, Maximize2, Heart, MapPin, ShieldCheck, ArrowLeftRight } from 'lucide-react';
 import type { Property } from '@/types/property';
 import type { Locale } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/getDictionary';
@@ -45,8 +45,8 @@ export function PropertyCard({
             {dict.purpose[property.purpose]}
           </span>
           {property.verified && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600/90 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
-              <ShieldCheck className="h-3 w-3" />
+            <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-[#0F1B2D] shadow-sm backdrop-blur-sm">
+              <ShieldCheck className="h-3 w-3 text-[#C8A96A]" />
               <span>{dict.properties.verified}</span>
             </span>
           )}
@@ -57,19 +57,34 @@ export function PropertyCard({
           )}
         </div>
 
-        {/* Favorite Button */}
-        <button
-          type="button"
-          onClick={() => toggleFavorite(property.id)}
-          aria-label={dict.nav.favorites}
-          className={`absolute top-3 end-3 flex h-9 w-9 items-center justify-center rounded-full backdrop-blur-sm transition ${
-            fav
-              ? 'bg-[#C8A96A] text-white'
-              : 'bg-white/90 text-slate-700 hover:bg-white hover:text-[#C8A96A]'
-          }`}
-        >
-          <Heart className={`h-4 w-4 ${fav ? 'fill-current' : ''}`} />
-        </button>
+        {/* Favorite & Compare Actions */}
+        <div className="absolute top-3 end-3 flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => toggleCompare(property.id)}
+            aria-label={dict.properties.compare}
+            title={dict.properties.compare}
+            className={`flex h-9 w-9 items-center justify-center rounded-full backdrop-blur-sm transition ${
+              compared
+                ? 'bg-[#0F1B2D] text-[#C8A96A]'
+                : 'bg-white/90 text-slate-700 hover:bg-white hover:text-[#0F1B2D]'
+            }`}
+          >
+            <ArrowLeftRight className="h-3.5 w-3.5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => toggleFavorite(property.id)}
+            aria-label={dict.nav.favorites}
+            className={`flex h-9 w-9 items-center justify-center rounded-full backdrop-blur-sm transition ${
+              fav
+                ? 'bg-[#C8A96A] text-white'
+                : 'bg-white/90 text-slate-700 hover:bg-white hover:text-[#C8A96A]'
+            }`}
+          >
+            <Heart className={`h-4 w-4 ${fav ? 'fill-current' : ''}`} />
+          </button>
+        </div>
       </div>
 
       <div className="p-5">
@@ -88,7 +103,7 @@ export function PropertyCard({
         </div>
 
         <Link href={`/${locale}/properties/${property.slug}`}>
-          <h3 className="mt-2 line-clamp-1 text-base font-bold text-[#0F1B2D] transition group-hover:text-[#B08E4B]">
+          <h3 className="mt-2 line-clamp-2 min-h-[2.75rem] text-base font-bold leading-snug text-[#0F1B2D] transition group-hover:text-[#B08E4B]">
             {property.title[locale]}
           </h3>
         </Link>
@@ -98,38 +113,25 @@ export function PropertyCard({
           <span>{formatLocation(property, locale, dict)}</span>
         </p>
 
-        <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3.5 text-xs text-slate-600">
+        <div className="mt-4 grid grid-cols-3 gap-2 border-t border-slate-100 pt-3.5 text-xs text-slate-600">
           <div className="flex items-center gap-1.5">
-            <BedDouble className="h-4 w-4 text-slate-400" />
-            <span>
+            <BedDouble className="h-4 w-4 shrink-0 text-slate-400" />
+            <span className="truncate">
               {property.beds === 0
                 ? dict.properties.studio
                 : `${formatNumber(property.beds, locale)} ${dict.properties.beds}`}
             </span>
           </div>
           <div className="flex items-center gap-1.5">
-            <Bath className="h-4 w-4 text-slate-400" />
-            <span>
+            <Bath className="h-4 w-4 shrink-0 text-slate-400" />
+            <span className="truncate">
               {formatNumber(property.baths, locale)} {dict.properties.baths}
             </span>
           </div>
           <div className="flex items-center gap-1.5">
-            <Maximize2 className="h-4 w-4 text-slate-400" />
-            <span>{formatArea(property.sizeSqft, areaUnit, locale, dict)}</span>
+            <Maximize2 className="h-4 w-4 shrink-0 text-slate-400" />
+            <span className="truncate">{formatArea(property.sizeSqft, areaUnit, locale, dict)}</span>
           </div>
-          <button
-            type="button"
-            onClick={() => toggleCompare(property.id)}
-            aria-label={dict.properties.compare}
-            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold transition ${
-              compared
-                ? 'bg-[#0F1B2D] text-white'
-                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-            }`}
-          >
-            <GitCompareArrows className="h-3 w-3" />
-            <span>{compared ? dict.properties.compared : dict.properties.compare}</span>
-          </button>
         </div>
       </div>
     </article>

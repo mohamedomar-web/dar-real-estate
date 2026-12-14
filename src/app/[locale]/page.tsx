@@ -70,7 +70,7 @@ export default async function HomePage({
   return (
     <div>
       {/* Hero Section */}
-      <section className="relative flex min-h-[580px] items-center justify-center overflow-hidden bg-[#0F1B2D] py-20">
+      <section className="relative flex min-h-[480px] items-center justify-center overflow-hidden bg-[#0F1B2D] py-12 sm:min-h-[520px] sm:py-16">
         <Image
           src="/images/hero-dubai-skyline.webp"
           alt={dict.hero.title}
@@ -85,10 +85,10 @@ export default async function HomePage({
           <span className="inline-flex items-center gap-2 rounded-full border border-[#C8A96A]/40 bg-[#0F1B2D]/70 px-4 py-1.5 text-xs font-semibold tracking-wider text-[#C8A96A] backdrop-blur-sm">
             {dict.hero.eyebrow}
           </span>
-          <h1 className="mt-5 max-w-3xl text-3xl font-bold leading-tight text-white sm:text-5xl">
+          <h1 className="mt-4 max-w-3xl text-balance text-2xl font-bold leading-tight text-white sm:mt-5 sm:text-5xl">
             {dict.hero.title}
           </h1>
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-200 sm:text-base">
+          <p className="mt-3 max-w-xl text-pretty text-sm leading-relaxed text-slate-200 sm:mt-4 sm:text-base">
             {dict.hero.subtitle}
           </p>
 
@@ -100,15 +100,17 @@ export default async function HomePage({
 
       {/* Stats Strip */}
       <section className="border-b border-slate-200 bg-white">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-10 sm:px-6 md:grid-cols-4 lg:px-8">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-7 sm:px-6 md:grid-cols-4 lg:px-8">
           {[
             { value: '1,200+', label: dict.home.stats.properties },
             { value: '15+', label: dict.home.stats.experience },
             { value: '3,400+', label: dict.home.stats.clients },
-            { value: '4.8B', label: dict.home.stats.volume },
+            { value: '4.8', label: dict.home.stats.volume },
           ].map((stat) => (
             <div key={stat.label} className="text-center">
-              <p className="text-2xl font-bold text-[#0F1B2D] sm:text-3xl">{stat.value}</p>
+              <p dir="ltr" className="text-2xl font-bold tabular-nums text-[#0F1B2D] sm:text-3xl">
+                {stat.value}
+              </p>
               <p className="mt-1 text-xs font-medium text-slate-500 sm:text-sm">{stat.label}</p>
             </div>
           ))}

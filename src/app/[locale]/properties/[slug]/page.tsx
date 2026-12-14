@@ -126,9 +126,9 @@ export default async function PropertyDetailsPage({
         </div>
 
         {/* Main Grid */}
-        <div className="mt-8 grid gap-8 lg:grid-cols-12">
+        <div className="mt-6 grid gap-8 lg:grid-cols-12">
           {/* Left/Main Column */}
-          <div className="space-y-8 lg:col-span-8">
+          <div className="space-y-6 lg:col-span-8">
             <PropertyGallery images={property.images} title={property.title[validLocale]} />
 
             {/* Specs Grid */}
@@ -218,7 +218,7 @@ export default async function PropertyDetailsPage({
 
           {/* Right/Sidebar Column */}
           <div className="space-y-6 lg:col-span-4">
-            <div className="sticky top-24 space-y-6">
+            <div className="space-y-6">
               {/* Agent Card */}
               <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
                 <p className="text-xs font-bold uppercase tracking-wider text-[#B08E4B]">

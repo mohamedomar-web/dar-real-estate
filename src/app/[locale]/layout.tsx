@@ -74,7 +74,7 @@ export default async function LocaleLayout({
           <FavoritesProvider>
             <CompareProvider>
               <Header locale={locale} dict={dict} />
-              <main className="flex-1">{children}</main>
+              <main className="min-w-0 flex-1 overflow-x-clip">{children}</main>
               <CompareBar locale={locale} dict={dict} />
               <Footer locale={locale} dict={dict} />
             </CompareProvider>

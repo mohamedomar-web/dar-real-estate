@@ -31,7 +31,7 @@ export function HeroSearch({ locale, dict }: { locale: Locale; dict: Dictionary 
   };
 
   return (
-    <div className="w-full max-w-4xl rounded-2xl bg-white/95 p-4 shadow-2xl backdrop-blur-md sm:p-5">
+    <div className="w-full max-w-4xl rounded-2xl bg-white/95 p-4 text-start shadow-2xl backdrop-blur-md sm:p-5">
       {/* Tabs */}
       <div className="mb-4 flex gap-2">
         {(['sale', 'rent'] as const).map((tab) => (
@@ -54,7 +54,7 @@ export function HeroSearch({ locale, dict }: { locale: Locale; dict: Dictionary 
       </div>
 
       {/* Form */}
-      <form onSubmit={handleSubmit} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <form onSubmit={handleSubmit} className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
         <div>
           <label
             htmlFor={`${baseId}-city`}
@@ -99,7 +99,7 @@ export function HeroSearch({ locale, dict }: { locale: Locale; dict: Dictionary 
           </select>
         </div>
 
-        <div>
+        <div className="col-span-2 lg:col-span-1">
           <label
             htmlFor={`${baseId}-maxPrice`}
             className="mb-1 block text-xs font-medium text-slate-500"
@@ -121,7 +121,7 @@ export function HeroSearch({ locale, dict }: { locale: Locale; dict: Dictionary 
           </select>
         </div>
 
-        <div className="flex items-end">
+        <div className="col-span-2 flex items-end lg:col-span-1">
           <button
             type="submit"
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#C8A96A] px-5 py-2.5 text-sm font-bold text-[#0F1B2D] transition hover:bg-[#B08E4B] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F1B2D]"

@@ -111,7 +111,7 @@ export function PropertiesExplorer({
 
       {/* Filter Bar */}
       <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-        <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-4">
+        <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
           <div>
             <label htmlFor={`${baseId}-purpose`} className="mb-1 block text-xs font-medium text-slate-500">
               {dict.properties.filters.purpose}
@@ -223,41 +223,48 @@ export function PropertiesExplorer({
             </select>
           </div>
 
-          <div>
-            <label htmlFor={`${baseId}-sort`} className="mb-1 block text-xs font-medium text-slate-500">
-              {dict.properties.sort.label}
-            </label>
-            <select
-              id={`${baseId}-sort`}
-              value={sort}
-              onChange={(e) => updateParam('sort', e.target.value)}
-              className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-[#0F1B2D] focus:border-[#C8A96A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A96A]"
-            >
-              <option value="newest">{dict.properties.sort.newest}</option>
-              <option value="price-asc">{dict.properties.sort.priceAsc}</option>
-              <option value="price-desc">{dict.properties.sort.priceDesc}</option>
-            </select>
-          </div>
-
-          <div className="flex items-end">
-            <button
-              type="button"
-              onClick={resetFilters}
-              className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200 px-3 py-2 text-sm font-medium text-slate-600 transition hover:border-[#0F1B2D] hover:text-[#0F1B2D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A96A]"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              <span>{dict.properties.filters.reset}</span>
-            </button>
-          </div>
         </div>
       </div>
 
-      {/* Results Count */}
-      <div className="mt-5 flex items-center justify-between text-sm text-slate-600">
-        <p>
-          <span className="font-bold text-[#0F1B2D]">{results.length}</span>{' '}
-          {dict.properties.resultsCount}
-        </p>
+      {/* Results Count + Sort + Conditional Reset */}
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-sm text-slate-600">
+        <div className="flex items-center gap-3">
+          <p>
+            <span className="font-bold text-[#0F1B2D]">{results.length}</span>{' '}
+            {dict.properties.resultsCount}
+          </p>
+          {(purpose !== 'all' ||
+            city !== 'all' ||
+            type !== 'all' ||
+            beds !== 'any' ||
+            minPrice !== '' ||
+            maxPrice !== '') && (
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#B08E4B] hover:underline"
+            >
+              <RotateCcw className="h-3 w-3" />
+              <span>{dict.properties.filters.reset}</span>
+            </button>
+          )}
+        </div>
+
+        <div className="flex items-center gap-2">
+          <label htmlFor={`${baseId}-sort`} className="text-xs font-medium text-slate-500">
+            {dict.properties.sort.label}
+          </label>
+          <select
+            id={`${baseId}-sort`}
+            value={sort}
+            onChange={(e) => updateParam('sort', e.target.value)}
+            className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#0F1B2D] focus:border-[#C8A96A] focus:outline-none"
+          >
+            <option value="newest">{dict.properties.sort.newest}</option>
+            <option value="price-asc">{dict.properties.sort.priceAsc}</option>
+            <option value="price-desc">{dict.properties.sort.priceDesc}</option>
+          </select>
+        </div>
       </div>
 
       {/* Empty State */}

@@ -10,11 +10,13 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   background-color: #FAF8F5;
   color: #0F1B2D;
+  overflow-x: clip;
 }
 
 /* Custom scrollbar for subtle polish */
