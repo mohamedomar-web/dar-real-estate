@@ -79,7 +79,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           <Link
             href={`/${locale}/favorites`}
             aria-label={dict.nav.favorites}
-            className="relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 transition hover:border-[#C8A96A] hover:text-[#C8A96A]"
+            className="relative hidden h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 transition hover:border-[#C8A96A] hover:text-[#C8A96A] md:inline-flex"
           >
             <Heart className="h-4 w-4" />
             {favorites.length > 0 && (
@@ -116,13 +116,6 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             </button>
           </div>
 
-          {/* Mobile Language Switch */}
-          <div className="rounded-full border border-slate-200 bg-white md:hidden">
-            <Suspense fallback={<span className="px-2.5 py-1 text-xs">{dict.nav.languageSwitch}</span>}>
-              <LanguageSwitchLink locale={locale} label={dict.nav.languageSwitch} />
-            </Suspense>
-          </div>
-
           <a
             href={`https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(dict.nav.listPrefill)}`}
             target="_blank"
@@ -157,7 +150,25 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
                 {item.label}
               </Link>
             ))}
-            <div className="mt-2 flex items-center gap-2 border-t border-slate-100 pt-3">
+            <div className="mt-2 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
+              <Link
+                href={`/${locale}/favorites`}
+                onClick={() => setMobileOpen(false)}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#0F1B2D]"
+              >
+                <Heart className="h-3.5 w-3.5 text-[#C8A96A]" />
+                <span>{dict.nav.favorites}</span>
+                {favorites.length > 0 && (
+                  <span className="rounded-full bg-[#C8A96A] px-1.5 text-[10px] text-white">
+                    {favorites.length}
+                  </span>
+                )}
+              </Link>
+              <div className="rounded-lg border border-slate-200 bg-white">
+                <Suspense fallback={<span className="px-2.5 py-1 text-xs">{dict.nav.languageSwitch}</span>}>
+                  <LanguageSwitchLink locale={locale} label={dict.nav.languageSwitch} />
+                </Suspense>
+              </div>
               <select
                 aria-label="Currency"
                 value={currency}

@@ -8,6 +8,7 @@ import { FavoritesProvider } from '@/context/FavoritesContext';
 import { CurrencyProvider } from '@/context/CurrencyContext';
 import { CompareProvider } from '@/context/CompareContext';
 import { CompareBar } from '@/components/CompareBar';
+import { FloatingWhatsApp } from '@/components/FloatingWhatsApp';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 
@@ -76,6 +77,7 @@ export default async function LocaleLayout({
               <Header locale={locale} dict={dict} />
               <main className="min-w-0 flex-1 overflow-x-clip">{children}</main>
               <CompareBar locale={locale} dict={dict} />
+              <FloatingWhatsApp dict={dict} />
               <Footer locale={locale} dict={dict} />
             </CompareProvider>
           </FavoritesProvider>
