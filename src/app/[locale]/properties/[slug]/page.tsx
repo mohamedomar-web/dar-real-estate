@@ -17,7 +17,7 @@ import { getDictionary } from '@/i18n/getDictionary';
 import { properties } from '@/data/properties';
 import { getAgentById } from '@/data/agents';
 import { getPropertyBySlug, getSimilarProperties } from '@/lib/properties';
-import { formatPrice, formatNumber } from '@/lib/format';
+import { formatPrice, formatNumber, formatLocation } from '@/lib/format';
 import { PropertyGallery } from '@/components/PropertyGallery';
 import { MortgageCalculator } from '@/components/MortgageCalculator';
 import { InquiryForm } from '@/components/InquiryForm';
@@ -104,9 +104,7 @@ export default async function PropertyDetailsPage({
             </h1>
             <p className="mt-1.5 flex items-center gap-1.5 text-sm text-slate-500">
               <MapPin className="h-4 w-4 text-[#C8A96A]" />
-              <span>
-                {property.area[validLocale]}، {dict.cities[property.city]}
-              </span>
+              <span>{formatLocation(property, validLocale, dict)}</span>
             </p>
           </div>
 
@@ -245,11 +243,7 @@ export default async function PropertyDetailsPage({
               </div>
 
               {/* Inquiry Form */}
-              <InquiryForm
-                propertyId={property.id}
-                propertyTitle={property.title[validLocale]}
-                dict={dict}
-              />
+              <InquiryForm propertyId={property.id} dict={dict} />
             </div>
           </div>
         </div>

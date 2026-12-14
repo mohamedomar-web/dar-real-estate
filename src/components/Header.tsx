@@ -7,6 +7,7 @@ import { useState, Suspense } from 'react';
 import type { Locale } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/getDictionary';
 import { useFavorites } from '@/context/FavoritesContext';
+import { siteConfig } from '@/config/site';
 
 function LanguageSwitchLink({ locale, label }: { locale: Locale; label: string }) {
   const pathname = usePathname();
@@ -97,7 +98,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           </Suspense>
 
           <a
-            href="https://wa.me/971500000000"
+            href={`https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(dict.nav.listPrefill)}`}
             target="_blank"
             rel="noopener noreferrer"
             className="hidden rounded-full bg-[#0F1B2D] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#1A2C47] lg:inline-flex"

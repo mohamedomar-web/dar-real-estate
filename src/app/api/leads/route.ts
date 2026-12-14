@@ -1,41 +1,64 @@
 import { NextResponse } from 'next/server';
-import { createLead, getAllLeads } from '@/lib/leadStore';
-import { isAdminAuthenticated } from '@/lib/auth';
+import { createLead, getLeadsForRole } from '@/lib/leadStore';
+import { getSession } from '@/lib/auth';
+import { assertSameOrigin, getClientIpHash } from '@/lib/security';
+import { rateLimit } from '@/lib/rateLimit';
+import { leadInputSchema } from '@/lib/validation';
 
 export async function GET() {
-  const authed = await isAdminAuthenticated();
-  if (!authed) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-  }
+  try {
+    const session = await getSession();
+    if (!session) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
 
-  const leads = await getAllLeads();
-  return NextResponse.json({ leads });
+    const leads = await getLeadsForRole(session.role);
+    return NextResponse.json({ leads });
+  } catch {
+    return NextResponse.json({ error: 'Service unavailable' }, { status: 503 });
+  }
 }
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
-    const { propertyId, propertyTitle, name, phone, email, viewingDate, message } = body;
+    if (!assertSameOrigin(request)) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+    }
 
-    if (!name || !phone || !propertyId) {
+    const ipHash = getClientIpHash(request);
+    const rl = await rateLimit(`lead:${ipHash}`, 5, 10 * 60);
+    if (!rl.ok) {
       return NextResponse.json(
-        { error: 'Name, phone, and propertyId are required' },
+        { error: 'Too many requests' },
+        { status: 429, headers: { 'Retry-After': String(rl.retryAfter) } }
+      );
+    }
+
+    const body = await request.json();
+    const parsed = leadInputSchema.safeParse(body);
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: 'Validation failed', fields: parsed.error.flatten().fieldErrors },
         { status: 400 }
       );
     }
 
-    const lead = await createLead({
-      propertyId: String(propertyId),
-      propertyTitle: String(propertyTitle || 'Property Inquiry'),
-      name: String(name).trim(),
-      phone: String(phone).trim(),
-      email: String(email || '').trim(),
-      viewingDate: String(viewingDate || ''),
-      message: String(message || '').trim(),
+    // Honeypot triggered: return fake 201 without storing
+    if (parsed.data.website && parsed.data.website.trim() !== '') {
+      return NextResponse.json({ ok: true }, { status: 201 });
+    }
+
+    await createLead({
+      propertyId: parsed.data.propertyId,
+      name: parsed.data.name,
+      phone: parsed.data.phone,
+      email: parsed.data.email || '',
+      viewingDate: parsed.data.viewingDate || '',
+      message: parsed.data.message || '',
     });
 
-    return NextResponse.json({ lead }, { status: 201 });
+    return NextResponse.json({ ok: true }, { status: 201 });
   } catch {
-    return NextResponse.json({ error: 'Invalid request body' }, { status: 400 });
+    return NextResponse.json({ error: 'Service unavailable' }, { status: 503 });
   }
 }

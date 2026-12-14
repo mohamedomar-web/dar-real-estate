@@ -2,18 +2,25 @@ import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import { isValidLocale, type Locale } from '@/i18n/config';
 import { getDictionary, type Dictionary } from '@/i18n/getDictionary';
-import { isAdminAuthenticated } from '@/lib/auth';
-import { getAllLeads } from '@/lib/leadStore';
+import { getSession } from '@/lib/auth';
+import { getLeadsForRole } from '@/lib/leadStore';
 import { AdminLogin } from '@/components/AdminLogin';
 import { AdminDashboard } from '@/components/AdminDashboard';
 
-async function AdminGate({ dict }: { dict: Dictionary }) {
-  const authed = await isAdminAuthenticated();
-  if (!authed) {
+async function AdminGate({ dict, locale }: { dict: Dictionary; locale: Locale }) {
+  const session = await getSession();
+  if (!session) {
     return <AdminLogin dict={dict} />;
   }
-  const leads = await getAllLeads();
-  return <AdminDashboard initialLeads={leads} dict={dict} />;
+  const leads = await getLeadsForRole(session.role);
+  return (
+    <AdminDashboard
+      initialLeads={leads}
+      dict={dict}
+      locale={locale}
+      role={session.role}
+    />
+  );
 }
 
 export default async function AdminPage({
@@ -35,7 +42,7 @@ export default async function AdminPage({
         </div>
       }
     >
-      <AdminGate dict={dict} />
+      <AdminGate dict={dict} locale={validLocale} />
     </Suspense>
   );
 }

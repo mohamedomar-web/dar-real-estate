@@ -1,12 +1,13 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { useRouter } from 'next/navigation';
 import { Lock } from 'lucide-react';
 import type { Dictionary } from '@/i18n/getDictionary';
 
 export function AdminLogin({ dict }: { dict: Dictionary }) {
   const router = useRouter();
+  const passwordId = useId();
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -22,6 +23,12 @@ export function AdminLogin({ dict }: { dict: Dictionary }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ password }),
       });
+
+      if (res.status === 429) {
+        setError(dict.admin.tooManyAttempts);
+        setLoading(false);
+        return;
+      }
 
       if (!res.ok) {
         setError(dict.admin.invalidPassword);
@@ -49,16 +56,20 @@ export function AdminLogin({ dict }: { dict: Dictionary }) {
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-600">
+            <label
+              htmlFor={passwordId}
+              className="mb-1 block text-xs font-medium text-slate-600"
+            >
               {dict.admin.passwordLabel}
             </label>
             <input
+              id={passwordId}
               type="password"
               required
               dir="ltr"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-[#0F1B2D] focus:border-[#C8A96A] focus:outline-none"
+              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-[#0F1B2D] focus:border-[#C8A96A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A96A]"
             />
           </div>
 
@@ -67,7 +78,7 @@ export function AdminLogin({ dict }: { dict: Dictionary }) {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-xl bg-[#0F1B2D] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#1A2C47] disabled:opacity-60"
+            className="w-full rounded-xl bg-[#0F1B2D] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#1A2C47] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A96A]"
           >
             {dict.admin.loginBtn}
           </button>

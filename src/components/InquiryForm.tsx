@@ -1,28 +1,30 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { CheckCircle2, Send } from 'lucide-react';
 import type { Dictionary } from '@/i18n/getDictionary';
 
 export function InquiryForm({
   propertyId,
-  propertyTitle,
   dict,
 }: {
   propertyId: string;
-  propertyTitle: string;
   dict: Dictionary;
 }) {
+  const baseId = useId();
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [viewingDate, setViewingDate] = useState('');
   const [message, setMessage] = useState(dict.details.inquiry.defaultMessage);
+  const [website, setWebsite] = useState('');
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [errorMsg, setErrorMsg] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus('submitting');
+    setErrorMsg('');
 
     try {
       const res = await fetch('/api/leads', {
@@ -30,23 +32,40 @@ export function InquiryForm({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           propertyId,
-          propertyTitle,
           name,
           phone,
           email,
           viewingDate,
           message,
+          website,
         }),
       });
 
-      if (!res.ok) throw new Error('Failed');
+      if (res.status === 429) {
+        setStatus('error');
+        setErrorMsg(dict.details.inquiry.tooManyRequests);
+        return;
+      }
+
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        const fieldErrs = data?.fields
+          ? Object.values(data.fields).flat().filter(Boolean).join(' · ')
+          : '';
+        setStatus('error');
+        setErrorMsg(fieldErrs || dict.details.inquiry.error);
+        return;
+      }
+
       setStatus('success');
       setName('');
       setPhone('');
       setEmail('');
       setViewingDate('');
+      setWebsite('');
     } catch {
       setStatus('error');
+      setErrorMsg(dict.details.inquiry.error);
     }
   };
 
@@ -65,84 +84,119 @@ export function InquiryForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+      className="relative rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
     >
       <h3 className="text-base font-bold text-[#0F1B2D]">{dict.details.inquiry.title}</h3>
 
+      {/* Honeypot field */}
+      <input
+        type="text"
+        name="website"
+        value={website}
+        onChange={(e) => setWebsite(e.target.value)}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="absolute -start-[9999px] h-0 w-0 opacity-0"
+      />
+
       <div className="mt-4 space-y-3">
         <div>
-          <label className="mb-1 block text-xs font-medium text-slate-600">
+          <label
+            htmlFor={`${baseId}-name`}
+            className="mb-1 block text-xs font-medium text-slate-600"
+          >
             {dict.details.inquiry.name} *
           </label>
           <input
+            id={`${baseId}-name`}
             type="text"
             required
+            minLength={2}
+            maxLength={80}
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-[#0F1B2D] focus:border-[#C8A96A] focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-[#0F1B2D] focus:border-[#C8A96A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A96A]"
           />
         </div>
 
         <div>
-          <label className="mb-1 block text-xs font-medium text-slate-600">
+          <label
+            htmlFor={`${baseId}-phone`}
+            className="mb-1 block text-xs font-medium text-slate-600"
+          >
             {dict.details.inquiry.phone} *
           </label>
           <input
+            id={`${baseId}-phone`}
             type="tel"
             required
             dir="ltr"
             placeholder="+971 50 000 0000"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-[#0F1B2D] focus:border-[#C8A96A] focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-[#0F1B2D] focus:border-[#C8A96A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A96A]"
           />
         </div>
 
         <div>
-          <label className="mb-1 block text-xs font-medium text-slate-600">
+          <label
+            htmlFor={`${baseId}-email`}
+            className="mb-1 block text-xs font-medium text-slate-600"
+          >
             {dict.details.inquiry.email}
           </label>
           <input
+            id={`${baseId}-email`}
             type="email"
             dir="ltr"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-[#0F1B2D] focus:border-[#C8A96A] focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-[#0F1B2D] focus:border-[#C8A96A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A96A]"
           />
         </div>
 
         <div>
-          <label className="mb-1 block text-xs font-medium text-slate-600">
+          <label
+            htmlFor={`${baseId}-date`}
+            className="mb-1 block text-xs font-medium text-slate-600"
+          >
             {dict.details.inquiry.viewingDate}
           </label>
           <input
+            id={`${baseId}-date`}
             type="date"
             value={viewingDate}
             onChange={(e) => setViewingDate(e.target.value)}
-            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-[#0F1B2D] focus:border-[#C8A96A] focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-[#0F1B2D] focus:border-[#C8A96A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A96A]"
           />
         </div>
 
         <div>
-          <label className="mb-1 block text-xs font-medium text-slate-600">
+          <label
+            htmlFor={`${baseId}-message`}
+            className="mb-1 block text-xs font-medium text-slate-600"
+          >
             {dict.details.inquiry.message}
           </label>
           <textarea
+            id={`${baseId}-message`}
             rows={3}
+            maxLength={1000}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-[#0F1B2D] focus:border-[#C8A96A] focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-[#0F1B2D] focus:border-[#C8A96A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A96A]"
           />
         </div>
 
         {status === 'error' && (
-          <p className="text-xs font-medium text-red-600">{dict.details.inquiry.error}</p>
+          <p className="text-xs font-medium text-red-600">{errorMsg}</p>
         )}
 
         <button
           type="submit"
           disabled={status === 'submitting'}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0F1B2D] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#1A2C47] disabled:opacity-60"
+          className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0F1B2D] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#1A2C47] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A96A]"
         >
           <Send className="h-4 w-4" />
           <span>

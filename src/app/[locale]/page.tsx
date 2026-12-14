@@ -6,6 +6,7 @@ import { getDictionary } from '@/i18n/getDictionary';
 import { getFeaturedProperties } from '@/lib/properties';
 import { PropertyCard } from '@/components/PropertyCard';
 import { HeroSearch } from '@/components/HeroSearch';
+import { siteConfig } from '@/config/site';
 import { notFound } from 'next/navigation';
 
 const areas = [
@@ -13,25 +14,25 @@ const areas = [
     city: 'Dubai',
     name: { ar: 'دبي مارينا', en: 'Dubai Marina' },
     count: { ar: '340+ عقار', en: '340+ Properties' },
-    image: '/images/apartment-1.jpg',
+    image: '/images/apartment-1.webp',
   },
   {
     city: 'Dubai',
     name: { ar: 'وسط مدينة دبي', en: 'Downtown Dubai' },
     count: { ar: '210+ عقار', en: '210+ Properties' },
-    image: '/images/apartment-2.jpg',
+    image: '/images/apartment-2.webp',
   },
   {
     city: 'Dubai',
     name: { ar: 'نخلة جميرا', en: 'Palm Jumeirah' },
     count: { ar: '95+ فيلا وشقة', en: '95+ Villas & Suites' },
-    image: '/images/villa-2.jpg',
+    image: '/images/villa-2.webp',
   },
   {
     city: 'Abu Dhabi',
     name: { ar: 'جزيرة السعديات', en: 'Saadiyat Island' },
     count: { ar: '120+ عقار', en: '120+ Properties' },
-    image: '/images/villa-1.jpg',
+    image: '/images/villa-1.webp',
   },
 ];
 
@@ -71,7 +72,7 @@ export default async function HomePage({
       {/* Hero Section */}
       <section className="relative flex min-h-[580px] items-center justify-center overflow-hidden bg-[#0F1B2D] py-20">
         <Image
-          src="/images/hero-dubai-skyline.jpg"
+          src="/images/hero-dubai-skyline.webp"
           alt={dict.hero.title}
           fill
           priority
@@ -277,7 +278,7 @@ export default async function HomePage({
         <h2 className="text-2xl font-bold text-[#0F1B2D] sm:text-3xl">{dict.home.ctaTitle}</h2>
         <p className="mx-auto mt-3 max-w-xl text-sm text-slate-600">{dict.home.ctaDesc}</p>
         <a
-          href="https://wa.me/971500000000"
+          href={`https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(dict.home.ctaPrefill)}`}
           target="_blank"
           rel="noopener noreferrer"
           className="mt-6 inline-flex items-center gap-2 rounded-full bg-emerald-600 px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:bg-emerald-700"

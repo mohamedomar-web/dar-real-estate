@@ -1,11 +1,12 @@
+import 'server-only';
 import mongoose, { Schema, model, models } from 'mongoose';
+import type { SessionRole } from '@/lib/auth';
 
 export type LeadStatus = 'new' | 'contacted' | 'viewing' | 'closed';
 
 export interface Lead {
   id: string;
   propertyId: string;
-  propertyTitle: string;
   name: string;
   phone: string;
   email: string;
@@ -13,13 +14,14 @@ export interface Lead {
   message: string;
   status: LeadStatus;
   createdAt: string;
+  isSample: boolean;
 }
 
-const seedLeads: Lead[] = [
+mongoose.set('sanitizeFilter', true);
+
+const seedLeads: Omit<Lead, 'id'>[] = [
   {
-    id: 'lead-1',
     propertyId: 'prop-01',
-    propertyTitle: 'شقة فاخرة 3 غرف نوم بإطلالة بانورامية على المارينا',
     name: 'فيصل العتيبي',
     phone: '+971 50 321 4455',
     email: 'faisal@example.com',
@@ -27,11 +29,10 @@ const seedLeads: Lead[] = [
     message: 'أرغب في معاينة الشقة هذا الأسبوع.',
     status: 'new',
     createdAt: '2026-12-14T10:15:00Z',
+    isSample: true,
   },
   {
-    id: 'lead-2',
     propertyId: 'prop-02',
-    propertyTitle: 'Signature 5BR Beachfront Villa in Palm Jumeirah',
     name: 'Alexander Reed',
     phone: '+971 52 889 1200',
     email: 'a.reed@example.com',
@@ -39,11 +40,10 @@ const seedLeads: Lead[] = [
     message: 'Interested in private viewing and payment schedule.',
     status: 'viewing',
     createdAt: '2026-12-13T14:30:00Z',
+    isSample: true,
   },
   {
-    id: 'lead-3',
     propertyId: 'prop-03',
-    propertyTitle: 'بنتهاوس 4 غرف نوم مطل على برج خليفة',
     name: 'مريم الكتبي',
     phone: '+971 55 901 7732',
     email: 'mariam@example.com',
@@ -51,11 +51,10 @@ const seedLeads: Lead[] = [
     message: 'هل يوجد مرونة في السعر عند الدفع النقدي؟',
     status: 'contacted',
     createdAt: '2026-12-12T09:00:00Z',
+    isSample: true,
   },
   {
-    id: 'lead-4',
     propertyId: 'prop-05',
-    propertyTitle: 'Contemporary 5BR Villa on Saadiyat Island',
     name: 'Dr. Hisham Mansour',
     phone: '+971 50 442 1980',
     email: 'hisham@example.com',
@@ -63,11 +62,10 @@ const seedLeads: Lead[] = [
     message: 'Looking to relocate family in January.',
     status: 'closed',
     createdAt: '2026-12-10T16:45:00Z',
+    isSample: true,
   },
   {
-    id: 'lead-5',
     propertyId: 'prop-06',
-    propertyTitle: 'شقة 2 غرفتين نوم مطلة على قناة دبي المائية',
     name: 'أحمد السويدي',
     phone: '+971 56 112 3344',
     email: 'ahmed.s@example.com',
@@ -75,11 +73,10 @@ const seedLeads: Lead[] = [
     message: 'أبحث عن إيجار سنوي بشيكين.',
     status: 'viewing',
     createdAt: '2026-12-11T11:20:00Z',
+    isSample: true,
   },
   {
-    id: 'lead-6',
     propertyId: 'prop-04',
-    propertyTitle: 'Family 4BR Townhouse in Arabian Ranches',
     name: 'Claire Bennett',
     phone: '+971 58 700 4411',
     email: 'claire.b@example.com',
@@ -87,11 +84,10 @@ const seedLeads: Lead[] = [
     message: 'Please share floor plan and service charges.',
     status: 'contacted',
     createdAt: '2026-12-09T08:10:00Z',
+    isSample: true,
   },
   {
-    id: 'lead-7',
     propertyId: 'prop-08',
-    propertyTitle: 'استوديو عصري في قرية جميرا الدائرية (قيد الإنشاء)',
     name: 'يوسف الزهراني',
     phone: '+966 50 551 9920',
     email: 'yousef@example.com',
@@ -99,11 +95,10 @@ const seedLeads: Lead[] = [
     message: 'أرغب في تفاصيل خطة السداد 60/40.',
     status: 'new',
     createdAt: '2026-12-14T07:50:00Z',
+    isSample: true,
   },
   {
-    id: 'lead-8',
     propertyId: 'prop-14',
-    propertyTitle: '4BR Waterfront Penthouse in Dubai Marina',
     name: 'Elena Rostova',
     phone: '+971 50 998 2211',
     email: 'elena@example.com',
@@ -111,22 +106,27 @@ const seedLeads: Lead[] = [
     message: 'Would like to schedule a sunset viewing.',
     status: 'closed',
     createdAt: '2026-12-08T17:05:00Z',
+    isSample: true,
   },
 ];
 
 const globalForLeads = globalThis as unknown as {
   __darLeads?: Lead[];
-  __darMongooseConnected?: boolean;
+  __darMongoPromise?: Promise<typeof mongoose> | null;
 };
 
 if (!globalForLeads.__darLeads) {
-  globalForLeads.__darLeads = [...seedLeads];
+  globalForLeads.__darLeads = seedLeads.map((item, idx) => ({
+    ...item,
+    id: `lead-${idx + 1}`,
+  }));
 }
+
+const NINETY_DAYS_MS = 90 * 24 * 60 * 60 * 1000;
 
 const LeadSchema = new Schema(
   {
     propertyId: { type: String, required: true },
-    propertyTitle: { type: String, required: true },
     name: { type: String, required: true },
     phone: { type: String, required: true },
     email: { type: String, default: '' },
@@ -137,37 +137,85 @@ const LeadSchema = new Schema(
       enum: ['new', 'contacted', 'viewing', 'closed'],
       default: 'new',
     },
+    isSample: { type: Boolean, default: false },
+    expiresAt: {
+      type: Date,
+      default: () => new Date(Date.now() + NINETY_DAYS_MS),
+    },
   },
   { timestamps: true }
 );
+LeadSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 
 const LeadModel = models.Lead || model('Lead', LeadSchema);
 
-async function connectMongoIfConfigured(): Promise<boolean> {
+async function ensureMongo(): Promise<boolean> {
   const uri = process.env.MONGODB_URI;
   if (!uri) return false;
-  if (globalForLeads.__darMongooseConnected && mongoose.connection.readyState === 1) {
-    return true;
+
+  if (mongoose.connection.readyState === 1) return true;
+
+  if (!globalForLeads.__darMongoPromise) {
+    globalForLeads.__darMongoPromise = mongoose.connect(uri, {
+      dbName: 'dar',
+      serverSelectionTimeoutMS: 5000,
+    });
   }
-  await mongoose.connect(uri);
-  globalForLeads.__darMongooseConnected = true;
-  return true;
+
+  try {
+    await globalForLeads.__darMongoPromise;
+    return true;
+  } catch (err) {
+    globalForLeads.__darMongoPromise = null;
+    throw err;
+  }
+}
+
+function maskPhone(phone: string): string {
+  const trimmed = phone.trim();
+  if (trimmed.length <= 4) return '****';
+  const start = trimmed.slice(0, Math.min(7, trimmed.length - 2));
+  const end = trimmed.slice(-2);
+  return `${start} *** **${end}`;
+}
+
+function maskEmail(email: string): string {
+  if (!email) return '';
+  const [local, domain] = email.split('@');
+  if (!domain) return '***';
+  return `${local.slice(0, 1)}***@${domain}`;
+}
+
+export function maskLead(lead: Lead): Lead {
+  return {
+    ...lead,
+    phone: maskPhone(lead.phone),
+    email: maskEmail(lead.email),
+    message:
+      lead.message.length > 40 ? `${lead.message.slice(0, 40)}…` : lead.message,
+  };
 }
 
 export async function getAllLeads(): Promise<Lead[]> {
-  if (await connectMongoIfConfigured()) {
+  if (await ensureMongo()) {
+    const count = await LeadModel.countDocuments();
+    if (count === 0) {
+      await LeadModel.insertMany(seedLeads);
+    }
     const docs = await LeadModel.find().sort({ createdAt: -1 }).lean();
     return docs.map((d) => ({
       id: String(d._id),
       propertyId: String(d.propertyId),
-      propertyTitle: String(d.propertyTitle),
       name: String(d.name),
       phone: String(d.phone),
       email: String(d.email ?? ''),
       viewingDate: String(d.viewingDate ?? ''),
       message: String(d.message ?? ''),
       status: (d.status as LeadStatus) || 'new',
-      createdAt: d.createdAt ? new Date(d.createdAt).toISOString() : new Date().toISOString(),
+      createdAt: d.createdAt
+        ? new Date(d.createdAt).toISOString()
+        : new Date().toISOString(),
+      isSample: Boolean(d.isSample),
     }));
   }
 
@@ -176,15 +224,23 @@ export async function getAllLeads(): Promise<Lead[]> {
   );
 }
 
+export async function getLeadsForRole(role: SessionRole): Promise<Lead[]> {
+  const leads = await getAllLeads();
+  return role === 'owner' ? leads : leads.map(maskLead);
+}
+
 export async function createLead(
-  input: Omit<Lead, 'id' | 'status' | 'createdAt'>
+  input: Omit<Lead, 'id' | 'status' | 'createdAt' | 'isSample'>
 ): Promise<Lead> {
-  if (await connectMongoIfConfigured()) {
-    const doc = await LeadModel.create({ ...input, status: 'new' });
+  if (await ensureMongo()) {
+    const doc = await LeadModel.create({
+      ...input,
+      status: 'new',
+      isSample: false,
+    });
     return {
       id: String(doc._id),
       propertyId: doc.propertyId,
-      propertyTitle: doc.propertyTitle,
       name: doc.name,
       phone: doc.phone,
       email: doc.email ?? '',
@@ -192,6 +248,7 @@ export async function createLead(
       message: doc.message ?? '',
       status: 'new',
       createdAt: new Date(doc.createdAt).toISOString(),
+      isSample: false,
     };
   }
 
@@ -200,26 +257,33 @@ export async function createLead(
     id: `lead-${Date.now()}`,
     status: 'new',
     createdAt: new Date().toISOString(),
+    isSample: false,
   };
   globalForLeads.__darLeads = [newLead, ...(globalForLeads.__darLeads ?? [])];
   return newLead;
 }
 
-export async function updateLeadStatus(id: string, status: LeadStatus): Promise<Lead | null> {
-  if (await connectMongoIfConfigured()) {
+export async function updateLeadStatus(
+  id: string,
+  status: LeadStatus
+): Promise<Lead | null> {
+  if (await ensureMongo()) {
+    if (!mongoose.isValidObjectId(id)) return null;
     const doc = await LeadModel.findByIdAndUpdate(id, { status }, { new: true }).lean();
     if (!doc) return null;
     return {
       id: String(doc._id),
       propertyId: String(doc.propertyId),
-      propertyTitle: String(doc.propertyTitle),
       name: String(doc.name),
       phone: String(doc.phone),
       email: String(doc.email ?? ''),
       viewingDate: String(doc.viewingDate ?? ''),
       message: String(doc.message ?? ''),
       status: doc.status as LeadStatus,
-      createdAt: doc.createdAt ? new Date(doc.createdAt).toISOString() : new Date().toISOString(),
+      createdAt: doc.createdAt
+        ? new Date(doc.createdAt).toISOString()
+        : new Date().toISOString(),
+      isSample: Boolean(doc.isSample),
     };
   }
 

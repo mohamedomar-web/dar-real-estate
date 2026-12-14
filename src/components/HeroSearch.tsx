@@ -1,17 +1,24 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { useRouter } from 'next/navigation';
 import { Search } from 'lucide-react';
 import type { Locale } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/getDictionary';
+import { formatPrice } from '@/lib/format';
 
 export function HeroSearch({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const router = useRouter();
+  const baseId = useId();
   const [purpose, setPurpose] = useState<'sale' | 'rent'>('sale');
   const [city, setCity] = useState('all');
   const [type, setType] = useState('all');
   const [maxPrice, setMaxPrice] = useState('');
+
+  const priceOptions =
+    purpose === 'sale'
+      ? [2000000, 5000000, 15000000, 30000000]
+      : [100000, 200000, 350000];
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -31,8 +38,11 @@ export function HeroSearch({ locale, dict }: { locale: Locale; dict: Dictionary 
           <button
             key={tab}
             type="button"
-            onClick={() => setPurpose(tab)}
-            className={`rounded-full px-5 py-2 text-sm font-semibold transition ${
+            onClick={() => {
+              setPurpose(tab);
+              setMaxPrice('');
+            }}
+            className={`rounded-full px-5 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A96A] ${
               purpose === tab
                 ? 'bg-[#0F1B2D] text-white'
                 : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -46,13 +56,17 @@ export function HeroSearch({ locale, dict }: { locale: Locale; dict: Dictionary 
       {/* Form */}
       <form onSubmit={handleSubmit} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <label className="mb-1 block text-xs font-medium text-slate-500">
+          <label
+            htmlFor={`${baseId}-city`}
+            className="mb-1 block text-xs font-medium text-slate-500"
+          >
             {dict.hero.cityLabel}
           </label>
           <select
+            id={`${baseId}-city`}
             value={city}
             onChange={(e) => setCity(e.target.value)}
-            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-[#0F1B2D] focus:border-[#C8A96A] focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-[#0F1B2D] focus:border-[#C8A96A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A96A]"
           >
             <option value="all">{dict.hero.allCities}</option>
             <option value="Dubai">{dict.cities.Dubai}</option>
@@ -62,13 +76,17 @@ export function HeroSearch({ locale, dict }: { locale: Locale; dict: Dictionary 
         </div>
 
         <div>
-          <label className="mb-1 block text-xs font-medium text-slate-500">
+          <label
+            htmlFor={`${baseId}-type`}
+            className="mb-1 block text-xs font-medium text-slate-500"
+          >
             {dict.hero.typeLabel}
           </label>
           <select
+            id={`${baseId}-type`}
             value={type}
             onChange={(e) => setType(e.target.value)}
-            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-[#0F1B2D] focus:border-[#C8A96A] focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-[#0F1B2D] focus:border-[#C8A96A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A96A]"
           >
             <option value="all">{dict.hero.allTypes}</option>
             <option value="apartment">{dict.types.apartment}</option>
@@ -80,36 +98,31 @@ export function HeroSearch({ locale, dict }: { locale: Locale; dict: Dictionary 
         </div>
 
         <div>
-          <label className="mb-1 block text-xs font-medium text-slate-500">
+          <label
+            htmlFor={`${baseId}-maxPrice`}
+            className="mb-1 block text-xs font-medium text-slate-500"
+          >
             {dict.hero.maxPriceLabel}
           </label>
           <select
+            id={`${baseId}-maxPrice`}
             value={maxPrice}
             onChange={(e) => setMaxPrice(e.target.value)}
-            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-[#0F1B2D] focus:border-[#C8A96A] focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-[#0F1B2D] focus:border-[#C8A96A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A96A]"
           >
             <option value="">{dict.hero.anyPrice}</option>
-            {purpose === 'sale' ? (
-              <>
-                <option value="2000000">2,000,000 AED</option>
-                <option value="5000000">5,000,000 AED</option>
-                <option value="15000000">15,000,000 AED</option>
-                <option value="30000000">30,000,000 AED</option>
-              </>
-            ) : (
-              <>
-                <option value="100000">100,000 AED</option>
-                <option value="200000">200,000 AED</option>
-                <option value="350000">350,000 AED</option>
-              </>
-            )}
+            {priceOptions.map((val) => (
+              <option key={val} value={String(val)}>
+                {formatPrice(val, locale)}
+              </option>
+            ))}
           </select>
         </div>
 
         <div className="flex items-end">
           <button
             type="submit"
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#C8A96A] px-5 py-2.5 text-sm font-bold text-[#0F1B2D] transition hover:bg-[#B08E4B] hover:text-white"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#C8A96A] px-5 py-2.5 text-sm font-bold text-[#0F1B2D] transition hover:bg-[#B08E4B] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F1B2D]"
           >
             <Search className="h-4 w-4" />
             <span>{dict.hero.searchBtn}</span>

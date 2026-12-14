@@ -1,23 +1,58 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import Image from 'next/image';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 
 export function PropertyGallery({ images, title }: { images: string[]; title: string }) {
   const [active, setActive] = useState(0);
   const [lightbox, setLightbox] = useState(false);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
-  const prev = () => setActive((i) => (i === 0 ? images.length - 1 : i - 1));
-  const next = () => setActive((i) => (i === images.length - 1 ? 0 : i + 1));
+  const prev = useCallback(
+    () => setActive((i) => (i === 0 ? images.length - 1 : i - 1)),
+    [images.length]
+  );
+  const next = useCallback(
+    () => setActive((i) => (i === images.length - 1 ? 0 : i + 1)),
+    [images.length]
+  );
+
+  const closeLightbox = useCallback(() => {
+    setLightbox(false);
+    setTimeout(() => triggerRef.current?.focus(), 0);
+  }, []);
+
+  useEffect(() => {
+    if (!lightbox) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeBtnRef.current?.focus();
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowLeft') prev();
+      else if (e.key === 'ArrowRight') next();
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [lightbox, closeLightbox, prev, next]);
 
   return (
     <div>
       {/* Main Image */}
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => setLightbox(true)}
-        className="relative block aspect-[16/9] w-full overflow-hidden rounded-2xl bg-slate-200 focus:outline-none"
+        aria-label={title}
+        className="relative block aspect-[16/9] w-full overflow-hidden rounded-2xl bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A96A]"
       >
         <Image
           src={images[active]}
@@ -37,7 +72,8 @@ export function PropertyGallery({ images, title }: { images: string[]; title: st
               key={src + idx}
               type="button"
               onClick={() => setActive(idx)}
-              className={`relative aspect-[16/10] overflow-hidden rounded-xl border-2 transition ${
+              aria-label={`${title} ${idx + 1}`}
+              className={`relative aspect-[16/10] overflow-hidden rounded-xl border-2 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A96A] ${
                 active === idx ? 'border-[#C8A96A]' : 'border-transparent opacity-75 hover:opacity-100'
               }`}
             >
@@ -56,14 +92,18 @@ export function PropertyGallery({ images, title }: { images: string[]; title: st
       {/* Lightbox */}
       {lightbox && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={title}
           dir="ltr"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
         >
           <button
+            ref={closeBtnRef}
             type="button"
-            onClick={() => setLightbox(false)}
-            aria-label="Close"
-            className="absolute top-4 right-4 rounded-full bg-white/10 p-2 text-white hover:bg-white/20"
+            onClick={closeLightbox}
+            aria-label="Close gallery"
+            className="absolute top-4 right-4 rounded-full bg-white/10 p-2 text-white hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A96A]"
           >
             <X className="h-6 w-6" />
           </button>
@@ -71,8 +111,8 @@ export function PropertyGallery({ images, title }: { images: string[]; title: st
           <button
             type="button"
             onClick={prev}
-            aria-label="Previous"
-            className="absolute left-4 rounded-full bg-white/10 p-2 text-white hover:bg-white/20"
+            aria-label="Previous image"
+            className="absolute left-4 rounded-full bg-white/10 p-2 text-white hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A96A]"
           >
             <ChevronLeft className="h-6 w-6" />
           </button>
@@ -90,8 +130,8 @@ export function PropertyGallery({ images, title }: { images: string[]; title: st
           <button
             type="button"
             onClick={next}
-            aria-label="Next"
-            className="absolute right-4 rounded-full bg-white/10 p-2 text-white hover:bg-white/20"
+            aria-label="Next image"
+            className="absolute right-4 rounded-full bg-white/10 p-2 text-white hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A96A]"
           >
             <ChevronRight className="h-6 w-6" />
           </button>

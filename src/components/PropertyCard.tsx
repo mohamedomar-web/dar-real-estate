@@ -6,7 +6,7 @@ import { BedDouble, Bath, Maximize2, Heart, MapPin } from 'lucide-react';
 import type { Property } from '@/types/property';
 import type { Locale } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/getDictionary';
-import { formatPrice, formatNumber } from '@/lib/format';
+import { formatPrice, formatNumber, formatLocation } from '@/lib/format';
 import { useFavorites } from '@/context/FavoritesContext';
 
 export function PropertyCard({
@@ -84,9 +84,7 @@ export function PropertyCard({
 
         <p className="mt-1.5 flex items-center gap-1.5 text-xs text-slate-500">
           <MapPin className="h-3.5 w-3.5 shrink-0 text-[#C8A96A]" />
-          <span>
-            {property.area[locale]}، {dict.cities[property.city]}
-          </span>
+          <span>{formatLocation(property, locale, dict)}</span>
         </p>
 
         <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3.5 text-xs text-slate-600">

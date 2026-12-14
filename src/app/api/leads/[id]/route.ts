@@ -1,30 +1,37 @@
 import { NextResponse } from 'next/server';
-import { updateLeadStatus, type LeadStatus } from '@/lib/leadStore';
-import { isAdminAuthenticated } from '@/lib/auth';
-
-const VALID_STATUSES: LeadStatus[] = ['new', 'contacted', 'viewing', 'closed'];
+import { updateLeadStatus } from '@/lib/leadStore';
+import { getSession } from '@/lib/auth';
+import { assertSameOrigin } from '@/lib/security';
+import { leadStatusSchema } from '@/lib/validation';
 
 export async function PATCH(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const authed = await isAdminAuthenticated();
-  if (!authed) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  try {
+    if (!assertSameOrigin(request)) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+    }
+
+    const session = await getSession();
+    if (!session) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
+    const { id } = await params;
+    const body = await request.json();
+    const parsed = leadStatusSchema.safeParse(body.status);
+    if (!parsed.success) {
+      return NextResponse.json({ error: 'Invalid status' }, { status: 400 });
+    }
+
+    const updated = await updateLeadStatus(id, parsed.data);
+    if (!updated) {
+      return NextResponse.json({ error: 'Lead not found' }, { status: 404 });
+    }
+
+    return NextResponse.json({ ok: true });
+  } catch {
+    return NextResponse.json({ error: 'Service unavailable' }, { status: 503 });
   }
-
-  const { id } = await params;
-  const body = await request.json();
-  const status = body.status as LeadStatus;
-
-  if (!VALID_STATUSES.includes(status)) {
-    return NextResponse.json({ error: 'Invalid status' }, { status: 400 });
-  }
-
-  const updated = await updateLeadStatus(id, status);
-  if (!updated) {
-    return NextResponse.json({ error: 'Lead not found' }, { status: 404 });
-  }
-
-  return NextResponse.json({ lead: updated });
 }

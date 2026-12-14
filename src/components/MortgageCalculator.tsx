@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { Calculator } from 'lucide-react';
 import type { Locale } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/getDictionary';
@@ -15,6 +15,7 @@ export function MortgageCalculator({
   locale: Locale;
   dict: Dictionary;
 }) {
+  const baseId = useId();
   const [downPercent, setDownPercent] = useState(20);
   const [rate, setRate] = useState(4.5);
   const [years, setYears] = useState(25);
@@ -48,45 +49,57 @@ export function MortgageCalculator({
 
       <div className="mt-5 grid gap-4 sm:grid-cols-3">
         <div>
-          <label className="mb-1 block text-xs font-medium text-slate-600">
+          <label
+            htmlFor={`${baseId}-down`}
+            className="mb-1 block text-xs font-medium text-slate-600"
+          >
             {dict.details.mortgage.downPayment}
           </label>
           <input
+            id={`${baseId}-down`}
             type="number"
             min={5}
             max={80}
             value={downPercent}
             onChange={(e) => setDownPercent(Number(e.target.value) || 0)}
-            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-[#0F1B2D] focus:border-[#C8A96A] focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-[#0F1B2D] focus:border-[#C8A96A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A96A]"
           />
         </div>
 
         <div>
-          <label className="mb-1 block text-xs font-medium text-slate-600">
+          <label
+            htmlFor={`${baseId}-rate`}
+            className="mb-1 block text-xs font-medium text-slate-600"
+          >
             {dict.details.mortgage.interestRate}
           </label>
           <input
+            id={`${baseId}-rate`}
             type="number"
             min={1}
             max={15}
             step={0.1}
             value={rate}
             onChange={(e) => setRate(Number(e.target.value) || 0)}
-            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-[#0F1B2D] focus:border-[#C8A96A] focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-[#0F1B2D] focus:border-[#C8A96A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A96A]"
           />
         </div>
 
         <div>
-          <label className="mb-1 block text-xs font-medium text-slate-600">
+          <label
+            htmlFor={`${baseId}-years`}
+            className="mb-1 block text-xs font-medium text-slate-600"
+          >
             {dict.details.mortgage.years}
           </label>
           <input
+            id={`${baseId}-years`}
             type="number"
             min={5}
             max={30}
             value={years}
             onChange={(e) => setYears(Number(e.target.value) || 1)}
-            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-[#0F1B2D] focus:border-[#C8A96A] focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-[#0F1B2D] focus:border-[#C8A96A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A96A]"
           />
         </div>
       </div>

@@ -12,6 +12,7 @@
     "favorites": "Favorites",
     "admin": "Admin CRM",
     "listProperty": "List Your Property",
+    "listPrefill": "Hello, I would like to list a property with DAR Real Estate.",
     "languageSwitch": "عربي"
   },
   "hero": {
@@ -86,7 +87,8 @@
     "mortgageBannerBtn": "Browse Properties",
     "ctaTitle": "Looking for Something Specific?",
     "ctaDesc": "Message our advisors directly on WhatsApp and receive tailored options within minutes.",
-    "ctaBtn": "Chat on WhatsApp"
+    "ctaBtn": "Chat on WhatsApp",
+    "ctaPrefill": "Hello, I am looking for a property in the UAE and would like a consultation."
   },
   "properties": {
     "title": "Browse Properties",
@@ -154,7 +156,8 @@
       "submitting": "Sending...",
       "successTitle": "Inquiry Received!",
       "successDesc": "Our property advisor will contact you shortly to confirm your viewing.",
-      "error": "Something went wrong. Please try again."
+      "error": "Something went wrong. Please try again.",
+      "tooManyRequests": "Too many requests. Please try again in a few minutes."
     },
     "similarTitle": "Similar Properties",
     "backToListings": "Back to Properties"
@@ -185,6 +188,11 @@
     "loginBtn": "Sign In",
     "demoHint": "Demo credentials:",
     "invalidPassword": "Invalid password",
+    "tooManyAttempts": "Too many attempts, try again later.",
+    "demoBanner": "Demo mode — contact details are masked to protect privacy.",
+    "roleOwner": "Owner",
+    "roleDemo": "Demo Mode",
+    "sampleTag": "Sample",
     "dashboardTitle": "Lead Management (CRM)",
     "logout": "Sign Out",
     "kpis": {
