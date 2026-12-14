@@ -4,6 +4,8 @@ import { getSession } from '@/lib/auth';
 import { assertSameOrigin, getClientIpHash } from '@/lib/security';
 import { rateLimit } from '@/lib/rateLimit';
 import { leadInputSchema } from '@/lib/validation';
+import { sendLeadTelegramAlert } from '@/lib/telegram';
+import { properties } from '@/data/properties';
 
 export async function GET() {
   try {
@@ -55,6 +57,16 @@ export async function POST(request: Request) {
       email: parsed.data.email || '',
       viewingDate: parsed.data.viewingDate || '',
       message: parsed.data.message || '',
+    });
+
+    const prop = properties.find((p) => p.id === parsed.data.propertyId);
+    await sendLeadTelegramAlert({
+      propertyTitle: prop ? prop.title.en : parsed.data.propertyId,
+      name: parsed.data.name,
+      phone: parsed.data.phone,
+      email: parsed.data.email,
+      viewingDate: parsed.data.viewingDate,
+      message: parsed.data.message,
     });
 
     return NextResponse.json({ ok: true }, { status: 201 });

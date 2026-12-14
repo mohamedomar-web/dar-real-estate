@@ -62,6 +62,8 @@
 | `DEMO_PASSWORD` | No | Public demo password (defaults to `demo1234`) |
 | `NEXT_PUBLIC_SITE_URL` | No | Canonical URL (defaults to `http://localhost:3000`) |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | No | WhatsApp number for CTAs (digits only) |
+| `TELEGRAM_BOT_TOKEN` | No | Telegram Bot token for instant lead alerts |
+| `TELEGRAM_CHAT_ID` | No | Target Telegram chat/group ID for alerts |
 
 ---
 
@@ -77,6 +79,9 @@
 ## ✨ Key Features
 
 - **Bilingual AR (RTL) & EN (LTR):** Seamless language switching that preserves the current route and query parameters.
+- **Multi-Currency Switcher (`AED` / `USD` / `SAR`):** Instant client-side currency conversion across all listings, details, off-plan projects, and the mortgage calculator.
+- **Off-Plan Developments (`/[locale]/off-plan`):** Flagship UAE off-plan projects with visual payment-plan progress bars (`Down Payment → Construction → Handover`), ROI badges, and WhatsApp brochure requests.
+- **Telegram Bot Instant Alerts:** Real-time advisor notifications via Telegram Bot API whenever a new viewing inquiry is submitted.
 - **Interactive Map & Grid View:** Split-screen Leaflet map with custom AED price-pill markers (no API key required).
 - **URL-Synced Filtering:** Filter by purpose (Buy/Rent), city, property type, bedrooms, and sort order.
 - **Property Details & Mortgage Calculator:** Image gallery with lightbox, specs, amenities, location map, real-time monthly payment estimator, and mobile sticky action bar.

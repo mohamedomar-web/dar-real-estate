@@ -35,6 +35,11 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
                 </Link>
               </li>
               <li>
+                <Link href={`/${locale}/off-plan`} className="hover:text-[#C8A96A]">
+                  {dict.nav.offPlan}
+                </Link>
+              </li>
+              <li>
                 <Link href={`/${locale}/favorites`} className="hover:text-[#C8A96A]">
                   {dict.nav.favorites}
                 </Link>

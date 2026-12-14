@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { locales, isValidLocale, getDirection, type Locale } from '@/i18n/config';
 import { getDictionary } from '@/i18n/getDictionary';
 import { FavoritesProvider } from '@/context/FavoritesContext';
+import { CurrencyProvider } from '@/context/CurrencyContext';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 
@@ -67,11 +68,13 @@ export default async function LocaleLayout({
           locale === 'ar' ? 'font-[family-name:var(--font-cairo)]' : 'font-[family-name:var(--font-inter)]'
         }`}
       >
-        <FavoritesProvider>
-          <Header locale={locale} dict={dict} />
-          <main className="flex-1">{children}</main>
-          <Footer locale={locale} dict={dict} />
-        </FavoritesProvider>
+        <CurrencyProvider>
+          <FavoritesProvider>
+            <Header locale={locale} dict={dict} />
+            <main className="flex-1">{children}</main>
+            <Footer locale={locale} dict={dict} />
+          </FavoritesProvider>
+        </CurrencyProvider>
       </body>
     </html>
   );

@@ -4,7 +4,8 @@ import { useState, useId } from 'react';
 import { Calculator } from 'lucide-react';
 import type { Locale } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/getDictionary';
-import { formatPrice } from '@/lib/format';
+import { formatCurrency } from '@/lib/format';
+import { useCurrency } from '@/context/CurrencyContext';
 
 export function MortgageCalculator({
   price,
@@ -16,6 +17,7 @@ export function MortgageCalculator({
   dict: Dictionary;
 }) {
   const baseId = useId();
+  const { currency } = useCurrency();
   const [downPercent, setDownPercent] = useState(20);
   const [rate, setRate] = useState(4.5);
   const [years, setYears] = useState(25);
@@ -108,13 +110,13 @@ export function MortgageCalculator({
         <div>
           <p className="text-xs text-slate-500">{dict.details.mortgage.monthlyPayment}</p>
           <p className="text-2xl font-bold text-[#0F1B2D]">
-            {formatPrice(Math.round(monthlyPayment), locale)}
+            {formatCurrency(Math.round(monthlyPayment), currency, locale)}
           </p>
         </div>
         <div className="sm:text-end">
           <p className="text-xs text-slate-500">{dict.details.mortgage.loanAmount}</p>
           <p className="text-sm font-semibold text-slate-700">
-            {formatPrice(Math.round(loanAmount), locale)}
+            {formatCurrency(Math.round(loanAmount), currency, locale)}
           </p>
         </div>
       </div>

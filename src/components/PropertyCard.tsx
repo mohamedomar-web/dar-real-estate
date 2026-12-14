@@ -6,8 +6,9 @@ import { BedDouble, Bath, Maximize2, Heart, MapPin } from 'lucide-react';
 import type { Property } from '@/types/property';
 import type { Locale } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/getDictionary';
-import { formatPrice, formatNumber, formatLocation } from '@/lib/format';
+import { formatCurrency, formatNumber, formatLocation } from '@/lib/format';
 import { useFavorites } from '@/context/FavoritesContext';
+import { useCurrency } from '@/context/CurrencyContext';
 
 export function PropertyCard({
   property,
@@ -19,6 +20,7 @@ export function PropertyCard({
   dict: Dictionary;
 }) {
   const { isFavorite, toggleFavorite } = useFavorites();
+  const { currency } = useCurrency();
   const fav = isFavorite(property.id);
 
   return (
@@ -64,7 +66,7 @@ export function PropertyCard({
       <div className="p-5">
         <div className="flex items-baseline justify-between gap-2">
           <p className="text-lg font-bold text-[#0F1B2D]">
-            {formatPrice(property.price, locale)}
+            {formatCurrency(property.price, currency, locale)}
             {property.purpose === 'rent' && (
               <span className="ms-1 text-xs font-normal text-slate-500">
                 {dict.properties.perYear}

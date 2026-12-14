@@ -17,7 +17,8 @@ import { getDictionary } from '@/i18n/getDictionary';
 import { properties } from '@/data/properties';
 import { getAgentById } from '@/data/agents';
 import { getPropertyBySlug, getSimilarProperties } from '@/lib/properties';
-import { formatPrice, formatNumber, formatLocation } from '@/lib/format';
+import { formatNumber, formatLocation } from '@/lib/format';
+import { PriceDisplay } from '@/components/PriceDisplay';
 import { PropertyGallery } from '@/components/PropertyGallery';
 import { MortgageCalculator } from '@/components/MortgageCalculator';
 import { InquiryForm } from '@/components/InquiryForm';
@@ -110,7 +111,7 @@ export default async function PropertyDetailsPage({
 
           <div className="lg:text-end">
             <p className="text-2xl font-bold text-[#0F1B2D] sm:text-3xl">
-              {formatPrice(property.price, validLocale)}
+              <PriceDisplay amountAed={property.price} locale={validLocale} />
             </p>
             {property.purpose === 'rent' && (
               <p className="text-xs text-slate-500">{dict.properties.perYear}</p>
@@ -265,7 +266,7 @@ export default async function PropertyDetailsPage({
       <div className="fixed bottom-0 start-0 end-0 z-30 flex items-center justify-between gap-3 border-t border-slate-200 bg-white/95 px-4 py-3 backdrop-blur-md md:hidden">
         <div>
           <p className="text-sm font-bold text-[#0F1B2D]">
-            {formatPrice(property.price, validLocale)}
+            <PriceDisplay amountAed={property.price} locale={validLocale} />
           </p>
           {property.purpose === 'rent' && (
             <p className="text-[10px] text-slate-500">{dict.properties.perYear}</p>

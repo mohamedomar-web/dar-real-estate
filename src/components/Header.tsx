@@ -7,6 +7,7 @@ import { useState, Suspense } from 'react';
 import type { Locale } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/getDictionary';
 import { useFavorites } from '@/context/FavoritesContext';
+import { useCurrency, type CurrencyCode } from '@/context/CurrencyContext';
 import { siteConfig } from '@/config/site';
 import { BrandLogo } from '@/components/BrandLogo';
 
@@ -31,12 +32,14 @@ function LanguageSwitchLink({ locale, label }: { locale: Locale; label: string }
 
 export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const { favorites } = useFavorites();
+  const { currency, setCurrency } = useCurrency();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navLinks = [
     { href: `/${locale}`, label: dict.nav.home },
     { href: `/${locale}/properties?purpose=sale`, label: dict.nav.buy },
     { href: `/${locale}/properties?purpose=rent`, label: dict.nav.rent },
+    { href: `/${locale}/off-plan`, label: dict.nav.offPlan },
     { href: `/${locale}/properties`, label: dict.nav.properties },
   ];
 
@@ -95,6 +98,17 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           <Suspense fallback={<span className="px-3 py-1.5 text-xs">{dict.nav.languageSwitch}</span>}>
             <LanguageSwitchLink locale={locale} label={dict.nav.languageSwitch} />
           </Suspense>
+
+          <select
+            aria-label="Currency"
+            value={currency}
+            onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
+            className="rounded-full border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-[#0F1B2D] focus:border-[#C8A96A] focus:outline-none"
+          >
+            <option value="AED">AED</option>
+            <option value="USD">USD</option>
+            <option value="SAR">SAR</option>
+          </select>
 
           <a
             href={`https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(dict.nav.listPrefill)}`}

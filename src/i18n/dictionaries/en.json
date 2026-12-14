@@ -8,6 +8,7 @@
     "home": "Home",
     "buy": "Buy",
     "rent": "Rent",
+    "offPlan": "Off-Plan",
     "properties": "All Properties",
     "favorites": "Favorites",
     "admin": "Admin CRM",
@@ -216,6 +217,20 @@
       "status": "Status",
       "createdAt": "Submitted"
     }
+  },
+  "offPlan": {
+    "eyebrow": "Future Investments",
+    "title": "Off-Plan Developments in the UAE",
+    "subtitle": "Buy directly from top developers with flexible post-handover payment plans and strong ROI.",
+    "startingFrom": "Starting from",
+    "paymentPlan": "Payment Plan",
+    "downPayment": "Down Payment",
+    "duringConstruction": "During Construction",
+    "onHandover": "On Handover",
+    "handover": "Est. Handover",
+    "expectedRoi": "Est. ROI",
+    "requestBrochure": "Request Brochure on WhatsApp",
+    "brochurePrefill": "Hello, I would like the brochure and payment plan for:"
   },
   "footer": {
     "about": "DAR Real Estate is a premier property platform offering luxury residential and investment opportunities across the UAE.",
