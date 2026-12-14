@@ -1,7 +1,9 @@
 export type PropertyPurpose = 'sale' | 'rent';
 export type PropertyType = 'apartment' | 'villa' | 'townhouse' | 'penthouse' | 'office';
-export type PropertyCity = 'Dubai' | 'Abu Dhabi' | 'Sharjah';
+export type PropertyCity = 'Dubai' | 'Abu Dhabi' | 'Sharjah' | 'Riyadh' | 'Jeddah';
 export type PropertyCompletion = 'ready' | 'off-plan';
+export type PropertyCountry = 'UAE' | 'KSA';
+export type PermitAuthority = 'DLD' | 'FAL';
 
 export interface LocalizedText {
   ar: string;
@@ -16,6 +18,7 @@ export interface Property {
   purpose: PropertyPurpose;
   type: PropertyType;
   city: PropertyCity;
+  country: PropertyCountry;
   area: LocalizedText;
   price: number; // AED; for rent = yearly
   beds: number;
@@ -28,6 +31,9 @@ export interface Property {
   featured: boolean;
   agentId: string;
   completion: PropertyCompletion;
+  verified: boolean;
+  permitAuthority: PermitAuthority;
+  permitNumber: string;
   createdAt: string;
 }
 

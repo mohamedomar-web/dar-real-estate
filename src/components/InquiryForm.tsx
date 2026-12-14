@@ -16,6 +16,7 @@ export function InquiryForm({
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [viewingDate, setViewingDate] = useState('');
+  const [viewingType, setViewingType] = useState<'in-person' | 'video'>('in-person');
   const [message, setMessage] = useState(dict.details.inquiry.defaultMessage);
   const [website, setWebsite] = useState('');
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
@@ -36,6 +37,7 @@ export function InquiryForm({
           phone,
           email,
           viewingDate,
+          viewingType,
           message,
           website,
         }),
@@ -170,6 +172,30 @@ export function InquiryForm({
             onChange={(e) => setViewingDate(e.target.value)}
             className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-[#0F1B2D] focus:border-[#C8A96A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A96A]"
           />
+        </div>
+
+        <div>
+          <span className="mb-1.5 block text-xs font-medium text-slate-600">
+            {dict.details.inquiry.viewingType}
+          </span>
+          <div className="grid grid-cols-2 gap-2">
+            {(['in-person', 'video'] as const).map((vt) => (
+              <button
+                key={vt}
+                type="button"
+                onClick={() => setViewingType(vt)}
+                className={`rounded-xl border px-3 py-2 text-xs font-semibold transition ${
+                  viewingType === vt
+                    ? 'border-[#0F1B2D] bg-[#0F1B2D] text-white'
+                    : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
+                }`}
+              >
+                {vt === 'in-person'
+                  ? dict.details.inquiry.viewingInPerson
+                  : dict.details.inquiry.viewingVideo}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div>

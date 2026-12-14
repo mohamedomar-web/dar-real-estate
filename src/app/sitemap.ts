@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/${locale}`, lastModified: new Date() },
     { url: `${baseUrl}/${locale}/properties`, lastModified: new Date() },
     { url: `${baseUrl}/${locale}/off-plan`, lastModified: new Date() },
+    { url: `${baseUrl}/${locale}/compare`, lastModified: new Date() },
     { url: `${baseUrl}/${locale}/favorites`, lastModified: new Date() },
   ]);
 

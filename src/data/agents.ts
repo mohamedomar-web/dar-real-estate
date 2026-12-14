@@ -28,6 +28,15 @@ export const agents: Agent[] = [
     email: 'khalid@dar-realestate.ae',
     initials: 'KN',
   },
+  {
+    id: 'agent-4',
+    name: { ar: 'فهد الدوسري', en: 'Fahad Al Dosari' },
+    role: { ar: 'مستشار عقاري — الرياض وجدة', en: 'Senior Advisor — Riyadh & Jeddah' },
+    phone: '+966 50 482 9910',
+    whatsapp: '966504829910',
+    email: 'fahad@dar-realestate.ae',
+    initials: 'FD',
+  },
 ];
 
 export function getAgentById(id: string): Agent {

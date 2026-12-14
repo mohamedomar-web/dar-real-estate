@@ -44,5 +44,6 @@ export const leadInputSchema = z.object({
     .optional()
     .default(''),
   message: z.string().trim().max(1000).optional().default(''),
+  viewingType: z.enum(['in-person', 'video']).optional().default('in-person'),
   website: z.string().optional().default(''),
 });

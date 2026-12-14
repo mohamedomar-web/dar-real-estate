@@ -6,6 +6,7 @@ interface LeadAlertPayload {
   phone: string;
   email?: string;
   viewingDate?: string;
+  viewingType?: 'in-person' | 'video';
   message?: string;
 }
 
@@ -23,6 +24,9 @@ export async function sendLeadTelegramAlert(payload: LeadAlertPayload): Promise<
 
   if (payload.email) lines.push(`*Email:* ${payload.email}`);
   if (payload.viewingDate) lines.push(`*Viewing Date:* ${payload.viewingDate}`);
+  if (payload.viewingType) {
+    lines.push(`*Type:* ${payload.viewingType === 'video' ? 'Video Tour' : 'In-Person'}`);
+  }
   if (payload.message) lines.push(`*Message:* ${payload.message}`);
 
   try {

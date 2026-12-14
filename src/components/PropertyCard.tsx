@@ -2,13 +2,14 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { BedDouble, Bath, Maximize2, Heart, MapPin } from 'lucide-react';
+import { BedDouble, Bath, Maximize2, Heart, MapPin, ShieldCheck, GitCompareArrows } from 'lucide-react';
 import type { Property } from '@/types/property';
 import type { Locale } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/getDictionary';
-import { formatCurrency, formatNumber, formatLocation } from '@/lib/format';
+import { formatCurrency, formatNumber, formatLocation, formatArea } from '@/lib/format';
 import { useFavorites } from '@/context/FavoritesContext';
 import { useCurrency } from '@/context/CurrencyContext';
+import { useCompare } from '@/context/CompareContext';
 
 export function PropertyCard({
   property,
@@ -20,8 +21,10 @@ export function PropertyCard({
   dict: Dictionary;
 }) {
   const { isFavorite, toggleFavorite } = useFavorites();
-  const { currency } = useCurrency();
+  const { currency, areaUnit } = useCurrency();
+  const { isCompared, toggleCompare } = useCompare();
   const fav = isFavorite(property.id);
+  const compared = isCompared(property.id);
 
   return (
     <article className="group overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
@@ -37,10 +40,16 @@ export function PropertyCard({
         </Link>
 
         {/* Badges */}
-        <div className="pointer-events-none absolute top-3 start-3 flex items-center gap-2">
+        <div className="pointer-events-none absolute top-3 start-3 flex flex-wrap items-center gap-1.5">
           <span className="rounded-full bg-[#0F1B2D]/90 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm">
             {dict.purpose[property.purpose]}
           </span>
+          {property.verified && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600/90 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
+              <ShieldCheck className="h-3 w-3" />
+              <span>{dict.properties.verified}</span>
+            </span>
+          )}
           {property.completion === 'off-plan' && (
             <span className="rounded-full bg-[#C8A96A] px-3 py-1 text-xs font-semibold text-[#0F1B2D]">
               {dict.completion['off-plan']}
@@ -106,10 +115,21 @@ export function PropertyCard({
           </div>
           <div className="flex items-center gap-1.5">
             <Maximize2 className="h-4 w-4 text-slate-400" />
-            <span>
-              {formatNumber(property.sizeSqft, locale)} {dict.properties.sqft}
-            </span>
+            <span>{formatArea(property.sizeSqft, areaUnit, locale, dict)}</span>
           </div>
+          <button
+            type="button"
+            onClick={() => toggleCompare(property.id)}
+            aria-label={dict.properties.compare}
+            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold transition ${
+              compared
+                ? 'bg-[#0F1B2D] text-white'
+                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+            }`}
+          >
+            <GitCompareArrows className="h-3 w-3" />
+            <span>{compared ? dict.properties.compared : dict.properties.compare}</span>
+          </button>
         </div>
       </div>
     </article>

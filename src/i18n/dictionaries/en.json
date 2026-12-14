@@ -17,7 +17,7 @@
     "languageSwitch": "عربي"
   },
   "hero": {
-    "eyebrow": "Dubai • Abu Dhabi • Sharjah",
+    "eyebrow": "Dubai • Abu Dhabi • Riyadh • Jeddah",
     "title": "Discover Finest Properties in the Heart of the UAE",
     "subtitle": "A curated collection of luxury villas, penthouses, and residences with iconic views and strong investment yields.",
     "tabs": {
@@ -35,7 +35,9 @@
   "cities": {
     "Dubai": "Dubai",
     "Abu Dhabi": "Abu Dhabi",
-    "Sharjah": "Sharjah"
+    "Sharjah": "Sharjah",
+    "Riyadh": "Riyadh",
+    "Jeddah": "Jeddah"
   },
   "types": {
     "apartment": "Apartment",
@@ -122,7 +124,11 @@
     "beds": "Beds",
     "baths": "Baths",
     "sqft": "sq ft",
-    "studio": "Studio"
+    "sqm": "m²",
+    "studio": "Studio",
+    "verified": "Verified",
+    "compare": "Compare",
+    "compared": "Added"
   },
   "details": {
     "overview": "Overview",
@@ -137,8 +143,23 @@
       "interestRate": "Annual Interest Rate (%)",
       "years": "Loan Term (Years)",
       "monthlyPayment": "Estimated Monthly Payment",
-      "loanAmount": "Loan Amount"
+      "loanAmount": "Loan Amount",
+      "tabMortgage": "Mortgage",
+      "tabRoi": "ROI Calculator",
+      "annualRent": "Expected Annual Rent",
+      "serviceCharge": "Annual Service Charge",
+      "grossYield": "Gross Yield",
+      "netIncome": "Net Annual Income",
+      "netRoi": "Net ROI"
     },
+    "permit": {
+      "title": "Regulatory & Verification",
+      "dld": "Dubai Land Department (DLD / Trakheesi)",
+      "fal": "Saudi Real Estate General Authority (FAL)",
+      "number": "Permit No.",
+      "verifiedBadge": "Verified Listing"
+    },
+    "brochure": "Download Brochure (PDF)",
     "agent": {
       "title": "Property Advisor",
       "whatsapp": "WhatsApp",
@@ -151,6 +172,9 @@
       "phone": "Phone / WhatsApp",
       "email": "Email Address",
       "viewingDate": "Preferred Viewing Date",
+      "viewingType": "Viewing Type",
+      "viewingInPerson": "In-Person Visit",
+      "viewingVideo": "Video Tour (WhatsApp / Zoom)",
       "message": "Message",
       "defaultMessage": "I would like more details and to schedule a viewing.",
       "submit": "Send Inquiry",
@@ -174,6 +198,18 @@
     "smartHome": "Smart Home System",
     "garden": "Private Garden",
     "concierge": "Concierge Service"
+  },
+  "compare": {
+    "title": "Compare Properties",
+    "subtitle": "Compare specs, pricing, and amenities side-by-side (up to 3 properties)",
+    "selected": "selected to compare",
+    "compareNow": "Compare Now",
+    "clear": "Clear",
+    "emptyTitle": "No properties selected to compare",
+    "emptyDesc": "Click Compare on any property card to add it here.",
+    "pricePerUnit": "Price per Area Unit",
+    "permit": "Permit",
+    "completion": "Status"
   },
   "favorites": {
     "title": "Saved Properties",

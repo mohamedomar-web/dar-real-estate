@@ -11,6 +11,7 @@ import {
   Check,
   Phone,
   MessageCircle,
+  ShieldCheck,
 } from 'lucide-react';
 import { locales, isValidLocale, type Locale } from '@/i18n/config';
 import { getDictionary } from '@/i18n/getDictionary';
@@ -24,6 +25,8 @@ import { MortgageCalculator } from '@/components/MortgageCalculator';
 import { InquiryForm } from '@/components/InquiryForm';
 import { PropertyDetailMap } from '@/components/PropertyDetailMap';
 import { PropertyCard } from '@/components/PropertyCard';
+import { AreaDisplay } from '@/components/AreaDisplay';
+import { PrintBrochureButton } from '@/components/PrintBrochureButton';
 
 export function generateStaticParams() {
   return locales.flatMap((locale) =>
@@ -77,14 +80,17 @@ export default async function PropertyDetailsPage({
   return (
     <div className="pb-24 md:pb-12">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        {/* Back Link */}
-        <Link
-          href={`/${validLocale}/properties`}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 transition hover:text-[#0F1B2D]"
-        >
-          <BackIcon className="h-4 w-4" />
-          <span>{dict.details.backToListings}</span>
-        </Link>
+        {/* Back Link & Brochure */}
+        <div className="flex items-center justify-between gap-4 print:hidden">
+          <Link
+            href={`/${validLocale}/properties`}
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 transition hover:text-[#0F1B2D]"
+          >
+            <BackIcon className="h-4 w-4" />
+            <span>{dict.details.backToListings}</span>
+          </Link>
+          <PrintBrochureButton label={dict.details.brochure} />
+        </div>
 
         {/* Title & Price Header */}
         <div className="mt-4 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
@@ -160,7 +166,12 @@ export default async function PropertyDetailsPage({
                 <div>
                   <p className="text-xs text-slate-500">{dict.properties.sqft}</p>
                   <p className="text-sm font-bold text-[#0F1B2D]">
-                    {formatNumber(property.sizeSqft, validLocale)}
+                    <AreaDisplay
+                      sizeSqft={property.sizeSqft}
+                      locale={validLocale}
+                      sqftLabel={dict.properties.sqft}
+                      sqmLabel={dict.properties.sqm}
+                    />
                   </p>
                 </div>
               </div>
@@ -243,15 +254,38 @@ export default async function PropertyDetailsPage({
                 </div>
               </div>
 
+              {/* Regulatory Permit Card */}
+              <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-5 shadow-sm">
+                <div className="flex items-center gap-2 text-emerald-800">
+                  <ShieldCheck className="h-5 w-5 text-emerald-600" />
+                  <p className="text-xs font-bold uppercase tracking-wider">
+                    {dict.details.permit.verifiedBadge}
+                  </p>
+                </div>
+                <p className="mt-2 text-xs font-medium text-slate-700">
+                  {property.permitAuthority === 'DLD'
+                    ? dict.details.permit.dld
+                    : dict.details.permit.fal}
+                </p>
+                <p className="mt-1 text-xs text-slate-500">
+                  {dict.details.permit.number}:{' '}
+                  <span dir="ltr" className="font-mono font-bold text-[#0F1B2D]">
+                    {property.permitNumber}
+                  </span>
+                </p>
+              </div>
+
               {/* Inquiry Form */}
-              <InquiryForm propertyId={property.id} dict={dict} />
+              <div className="print:hidden">
+                <InquiryForm propertyId={property.id} dict={dict} />
+              </div>
             </div>
           </div>
         </div>
 
         {/* Similar Properties */}
         {similar.length > 0 && (
-          <section className="mt-16 border-t border-slate-200 pt-12">
+          <section className="mt-16 border-t border-slate-200 pt-12 print:hidden">
             <h2 className="text-2xl font-bold text-[#0F1B2D]">{dict.details.similarTitle}</h2>
             <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {similar.map((item) => (
@@ -263,7 +297,7 @@ export default async function PropertyDetailsPage({
       </div>
 
       {/* Mobile Sticky Bottom Bar */}
-      <div className="fixed bottom-0 start-0 end-0 z-30 flex items-center justify-between gap-3 border-t border-slate-200 bg-white/95 px-4 py-3 backdrop-blur-md md:hidden">
+      <div className="fixed bottom-0 start-0 end-0 z-30 flex items-center justify-between gap-3 border-t border-slate-200 bg-white/95 px-4 py-3 backdrop-blur-md md:hidden print:hidden">
         <div>
           <p className="text-sm font-bold text-[#0F1B2D]">
             <PriceDisplay amountAed={property.price} locale={validLocale} />

@@ -142,6 +142,8 @@ export function PropertiesExplorer({
               <option value="Dubai">{dict.cities.Dubai}</option>
               <option value="Abu Dhabi">{dict.cities['Abu Dhabi']}</option>
               <option value="Sharjah">{dict.cities.Sharjah}</option>
+              <option value="Riyadh">{dict.cities.Riyadh}</option>
+              <option value="Jeddah">{dict.cities.Jeddah}</option>
             </select>
           </div>
 

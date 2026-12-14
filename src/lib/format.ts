@@ -1,7 +1,7 @@
 import type { Locale } from '@/i18n/config';
 import type { Property } from '@/types/property';
 import type { Dictionary } from '@/i18n/getDictionary';
-import { CURRENCY_RATES, type CurrencyCode } from '@/context/CurrencyContext';
+import { CURRENCY_RATES, type CurrencyCode, type AreaUnit } from '@/context/CurrencyContext';
 
 export function formatPrice(amount: number, locale: Locale): string {
   return formatCurrency(amount, 'AED', locale);
@@ -26,6 +26,17 @@ export function formatNumber(value: number, locale: Locale): string {
   return new Intl.NumberFormat(locale === 'ar' ? 'ar-AE' : 'en-AE', {
     numberingSystem: 'latn',
   }).format(value);
+}
+
+export function formatArea(
+  sizeSqft: number,
+  unit: AreaUnit,
+  locale: Locale,
+  dict: Dictionary
+): string {
+  const value = unit === 'sqm' ? Math.round(sizeSqft * 0.092903) : sizeSqft;
+  const label = unit === 'sqm' ? dict.properties.sqm : dict.properties.sqft;
+  return `${formatNumber(value, locale)} ${label}`;
 }
 
 export function formatLocation(

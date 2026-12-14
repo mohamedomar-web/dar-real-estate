@@ -11,6 +11,7 @@ export interface Lead {
   phone: string;
   email: string;
   viewingDate: string;
+  viewingType?: 'in-person' | 'video';
   message: string;
   status: LeadStatus;
   createdAt: string;
@@ -131,6 +132,7 @@ const LeadSchema = new Schema(
     phone: { type: String, required: true },
     email: { type: String, default: '' },
     viewingDate: { type: String, default: '' },
+    viewingType: { type: String, enum: ['in-person', 'video'], default: 'in-person' },
     message: { type: String, default: '' },
     status: {
       type: String,

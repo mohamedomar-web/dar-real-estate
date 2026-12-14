@@ -32,7 +32,7 @@ function LanguageSwitchLink({ locale, label }: { locale: Locale; label: string }
 
 export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const { favorites } = useFavorites();
-  const { currency, setCurrency } = useCurrency();
+  const { currency, setCurrency, areaUnit, setAreaUnit } = useCurrency();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navLinks = [
@@ -44,7 +44,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md print:hidden">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         {/* Brand */}
         <Link href={`/${locale}`} className="flex items-center gap-2.5">
@@ -109,6 +109,15 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             <option value="USD">USD</option>
             <option value="SAR">SAR</option>
           </select>
+
+          <button
+            type="button"
+            onClick={() => setAreaUnit(areaUnit === 'sqft' ? 'sqm' : 'sqft')}
+            aria-label="Toggle area unit"
+            className="hidden rounded-full border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-[#0F1B2D] transition hover:border-[#C8A96A] sm:inline-flex"
+          >
+            {areaUnit === 'sqft' ? dict.properties.sqft : dict.properties.sqm}
+          </button>
 
           <a
             href={`https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(dict.nav.listPrefill)}`}

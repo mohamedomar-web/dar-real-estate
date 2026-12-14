@@ -56,6 +56,7 @@ export async function POST(request: Request) {
       phone: parsed.data.phone,
       email: parsed.data.email || '',
       viewingDate: parsed.data.viewingDate || '',
+      viewingType: parsed.data.viewingType || 'in-person',
       message: parsed.data.message || '',
     });
 
@@ -66,6 +67,7 @@ export async function POST(request: Request) {
       phone: parsed.data.phone,
       email: parsed.data.email,
       viewingDate: parsed.data.viewingDate,
+      viewingType: parsed.data.viewingType,
       message: parsed.data.message,
     });
 
