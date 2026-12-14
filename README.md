@@ -5,7 +5,7 @@
 **Bilingual (AR RTL / EN LTR) Luxury Real Estate Platform & Lead CRM**  
 *Next.js App Router · TypeScript · Tailwind CSS · Interactive Leaflet Map · MongoDB / Zero-Setup Demo Mode*
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20Site-C8A96A?style=for-the-badge&logo=vercel&logoColor=0F1B2D)](https://dar-real-estate.vercel.app)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20Site-C8A96A?style=for-the-badge&logo=vercel&logoColor=0F1B2D)](https://dar-real-estate-two.vercel.app)
 [![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
