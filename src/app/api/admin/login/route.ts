@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { SESSION_COOKIE, checkPassword, createSession } from '@/lib/auth';
-import { assertSameOrigin, getClientIpHash } from '@/lib/security';
+import { assertSameOrigin, getClientIpHash, readJsonBody } from '@/lib/security';
 import { rateLimit } from '@/lib/rateLimit';
 import { loginSchema } from '@/lib/validation';
 
@@ -19,8 +19,11 @@ export async function POST(request: Request) {
       );
     }
 
-    const body = await request.json();
-    const parsed = loginSchema.safeParse(body);
+    const bodyRes = await readJsonBody(request, 4096);
+    if (bodyRes.error) {
+      return NextResponse.json({ error: bodyRes.error }, { status: bodyRes.status });
+    }
+    const parsed = loginSchema.safeParse(bodyRes.data);
     if (!parsed.success) {
       return NextResponse.json({ error: 'Invalid credentials' }, { status: 401 });
     }
@@ -31,7 +34,10 @@ export async function POST(request: Request) {
     }
 
     const token = await createSession(role);
-    const res = NextResponse.json({ role });
+    const res = NextResponse.json(
+      { role },
+      { headers: { 'Cache-Control': 'no-store, private' } }
+    );
     res.cookies.set(SESSION_COOKIE, token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',

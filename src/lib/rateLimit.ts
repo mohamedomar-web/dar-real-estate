@@ -1,5 +1,6 @@
 import 'server-only';
 import mongoose, { Schema, model, models } from 'mongoose';
+import { ensureMongo } from '@/lib/leadStore';
 
 interface RateLimitResult {
   ok: boolean;
@@ -38,31 +39,39 @@ export async function rateLimit(
 ): Promise<RateLimitResult> {
   const now = Date.now();
 
-  if (process.env.MONGODB_URI && mongoose.connection.readyState === 1) {
-    const existing = await RateLimitModel.findById(key).lean<{
-      count: number;
-      expiresAt: Date;
-    } | null>();
+  if (process.env.MONGODB_URI) {
+    try {
+      await ensureMongo();
+      if (mongoose.connection.readyState === 1) {
+        const nowDate = new Date(now);
+        const existing = await RateLimitModel.findOneAndUpdate(
+          { _id: key, expiresAt: { $gt: nowDate } },
+          { $inc: { count: 1 } },
+          { new: true }
+        ).lean<{ count: number; expiresAt: Date } | null>();
 
-    if (existing && new Date(existing.expiresAt).getTime() > now) {
-      if (existing.count >= limit) {
-        const retryAfter = Math.max(
-          1,
-          Math.ceil((new Date(existing.expiresAt).getTime() - now) / 1000)
+        if (existing) {
+          if (existing.count > limit) {
+            const retryAfter = Math.max(
+              1,
+              Math.ceil((new Date(existing.expiresAt).getTime() - now) / 1000)
+            );
+            return { ok: false, retryAfter };
+          }
+          return { ok: true, retryAfter: 0 };
+        }
+
+        const expiresAt = new Date(now + windowSec * 1000);
+        await RateLimitModel.findByIdAndUpdate(
+          key,
+          { $set: { count: 1, expiresAt } },
+          { upsert: true }
         );
-        return { ok: false, retryAfter };
+        return { ok: true, retryAfter: 0 };
       }
-      await RateLimitModel.updateOne({ _id: key }, { $inc: { count: 1 } });
-      return { ok: true, retryAfter: 0 };
+    } catch {
+      // Fall back to in-memory limiter if Mongo is unreachable
     }
-
-    const expiresAt = new Date(now + windowSec * 1000);
-    await RateLimitModel.findByIdAndUpdate(
-      key,
-      { $set: { count: 1, expiresAt } },
-      { upsert: true }
-    );
-    return { ok: true, retryAfter: 0 };
   }
 
   const map = globalForRateLimit.__darRateLimits!;

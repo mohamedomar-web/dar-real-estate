@@ -151,7 +151,7 @@ LeadSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 
 const LeadModel = models.Lead || model('Lead', LeadSchema);
 
-async function ensureMongo(): Promise<boolean> {
+export async function ensureMongo(): Promise<boolean> {
   const uri = process.env.MONGODB_URI;
   if (!uri) return false;
 

@@ -32,3 +32,30 @@ export function getClientIpHash(request: Request): string {
 
   return crypto.createHash('sha256').update(rawIp).digest('hex').slice(0, 24);
 }
+
+export async function readJsonBody(
+  request: Request,
+  maxBytes = 16384
+): Promise<{ data?: unknown; error?: string; status?: number }> {
+  const contentType = request.headers.get('content-type') || '';
+  if (!contentType.toLowerCase().includes('application/json')) {
+    return { error: 'Unsupported Media Type', status: 415 };
+  }
+
+  let raw: string;
+  try {
+    raw = await request.text();
+  } catch {
+    return { error: 'Invalid request body', status: 400 };
+  }
+
+  if (Buffer.byteLength(raw, 'utf8') > maxBytes) {
+    return { error: 'Payload too large', status: 413 };
+  }
+
+  try {
+    return { data: JSON.parse(raw) };
+  } catch {
+    return { error: 'Invalid JSON', status: 400 };
+  }
+}

@@ -8,7 +8,10 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }
 
-    const res = NextResponse.json({ ok: true });
+    const res = NextResponse.json(
+      { ok: true },
+      { headers: { 'Cache-Control': 'no-store, private' } }
+    );
     res.cookies.set(SESSION_COOKIE, '', {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',

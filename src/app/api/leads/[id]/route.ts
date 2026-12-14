@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server';
 import { updateLeadStatus } from '@/lib/leadStore';
 import { getSession } from '@/lib/auth';
-import { assertSameOrigin } from '@/lib/security';
+import { assertSameOrigin, getClientIpHash, readJsonBody } from '@/lib/security';
+import { rateLimit } from '@/lib/rateLimit';
 import { leadStatusSchema } from '@/lib/validation';
 
 export async function PATCH(
@@ -18,9 +19,25 @@ export async function PATCH(
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
+    const ipHash = getClientIpHash(request);
+    const rl = await rateLimit(`patch:${ipHash}`, 30, 5 * 60);
+    if (!rl.ok) {
+      return NextResponse.json(
+        { error: 'Too many requests' },
+        { status: 429, headers: { 'Retry-After': String(rl.retryAfter) } }
+      );
+    }
+
     const { id } = await params;
-    const body = await request.json();
-    const parsed = leadStatusSchema.safeParse(body.status);
+    const bodyRes = await readJsonBody(request, 4096);
+    if (bodyRes.error) {
+      return NextResponse.json({ error: bodyRes.error }, { status: bodyRes.status });
+    }
+    const statusVal =
+      typeof bodyRes.data === 'object' && bodyRes.data !== null && 'status' in bodyRes.data
+        ? (bodyRes.data as { status?: unknown }).status
+        : undefined;
+    const parsed = leadStatusSchema.safeParse(statusVal);
     if (!parsed.success) {
       return NextResponse.json({ error: 'Invalid status' }, { status: 400 });
     }

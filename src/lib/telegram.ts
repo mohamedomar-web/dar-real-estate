@@ -10,24 +10,33 @@ interface LeadAlertPayload {
   message?: string;
 }
 
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
 export async function sendLeadTelegramAlert(payload: LeadAlertPayload): Promise<void> {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
   if (!token || !chatId) return;
 
   const lines = [
-    '🏛️ *New Lead — DAR Real Estate*',
-    `*Property:* ${payload.propertyTitle}`,
-    `*Client:* ${payload.name}`,
-    `*Phone:* ${payload.phone}`,
+    '🏛️ <b>New Lead — DAR Real Estate</b>',
+    `<b>Property:</b> ${escapeHtml(payload.propertyTitle)}`,
+    `<b>Client:</b> ${escapeHtml(payload.name)}`,
+    `<b>Phone:</b> ${escapeHtml(payload.phone)}`,
   ];
 
-  if (payload.email) lines.push(`*Email:* ${payload.email}`);
-  if (payload.viewingDate) lines.push(`*Viewing Date:* ${payload.viewingDate}`);
+  if (payload.email) lines.push(`<b>Email:</b> ${escapeHtml(payload.email)}`);
+  if (payload.viewingDate) lines.push(`<b>Viewing Date:</b> ${escapeHtml(payload.viewingDate)}`);
   if (payload.viewingType) {
-    lines.push(`*Type:* ${payload.viewingType === 'video' ? 'Video Tour' : 'In-Person'}`);
+    lines.push(
+      `<b>Type:</b> ${payload.viewingType === 'video' ? 'Video Tour' : 'In-Person'}`
+    );
   }
-  if (payload.message) lines.push(`*Message:* ${payload.message}`);
+  if (payload.message) lines.push(`<b>Message:</b> ${escapeHtml(payload.message)}`);
 
   try {
     await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
@@ -36,7 +45,7 @@ export async function sendLeadTelegramAlert(payload: LeadAlertPayload): Promise<
       body: JSON.stringify({
         chat_id: chatId,
         text: lines.join('\n'),
-        parse_mode: 'Markdown',
+        parse_mode: 'HTML',
       }),
       signal: AbortSignal.timeout(4000),
     });
