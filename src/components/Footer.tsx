@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { MapPin, Phone, Mail } from 'lucide-react';
 import type { Locale } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/getDictionary';
+import { BrandLogo } from '@/components/BrandLogo';
 
 export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   return (
@@ -11,9 +12,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           {/* Brand */}
           <div>
             <div className="flex items-center gap-2.5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#C8A96A] text-[#0F1B2D]">
-                <span className="text-lg font-bold">D</span>
-              </div>
+              <BrandLogo variant="light" className="h-10 w-10 shrink-0" />
               <span className="text-lg font-bold text-white">{dict.brand.name}</span>
             </div>
             <p className="mt-4 text-sm leading-relaxed text-slate-400">{dict.footer.about}</p>

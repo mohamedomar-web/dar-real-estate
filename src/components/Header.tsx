@@ -8,6 +8,7 @@ import type { Locale } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/getDictionary';
 import { useFavorites } from '@/context/FavoritesContext';
 import { siteConfig } from '@/config/site';
+import { BrandLogo } from '@/components/BrandLogo';
 
 function LanguageSwitchLink({ locale, label }: { locale: Locale; label: string }) {
   const pathname = usePathname();
@@ -44,9 +45,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         {/* Brand */}
         <Link href={`/${locale}`} className="flex items-center gap-2.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0F1B2D] text-[#C8A96A] shadow-sm">
-            <span className="text-lg font-bold tracking-wider">D</span>
-          </div>
+          <BrandLogo variant="dark" className="h-10 w-10 shrink-0 shadow-sm" />
           <div className="leading-tight">
             <span className="block text-base font-bold text-[#0F1B2D] sm:text-lg">
               {dict.brand.name}
